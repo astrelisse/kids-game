@@ -1,5 +1,8 @@
 # Toddler learning game (EN / RU / Cantonese) — v15
 
+## Classroom draft: My colours (not published)
+English only. Shapes and colours, and the Colours book topic, open **My colours**: two sitting-down activities for numbers 1–6 and white, red, black, blue and yellow. **Listen and colour** speaks the fixed key (1 white, 2 red, 3 black, 4 blue, 5 black, 6 yellow) and the child taps a crayon. **Say and colour** practises “Colour number __ __, please.” (number 1 is black) and answers “Yes, number __ is __.” Original drawings and Sonia (en-GB-SoniaNeural, a little slower, pitch +5Hz). Russian and Cantonese never show it. This draft is not part of the live site.
+
 ## Review build: Find it letters A–Z (not published)
 English Find it now opens every letter A–Z, in the same 3-picture rounds as F, I, Z and W. F, I, Z and W keep their words. New letters use short sets of familiar words, original pictures, and the existing Sonia voice for any line that was not already recorded. Q says kw (queen, quilt, quiet, quail). X is labeled honestly: x-ray says eks; xylophone is spelled with X but starts with a Z sound, not eks. Russian and Cantonese are unchanged. This build is for review only.
 
