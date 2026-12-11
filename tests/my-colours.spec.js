@@ -51,10 +51,11 @@ async function openMyColours(page) {
   await expect(page.locator('[data-mc=say]')).toBeVisible();
 }
 
-function shot(page, name) {
+async function shot(page, name) {
   const project = test.info().project.name;
   const dir = '/opt/cursor/artifacts';
   fs.mkdirSync(dir, { recursive: true });
+  await page.evaluate(() => (document.fonts && document.fonts.ready) || Promise.resolve());
   return page.screenshot({ path: `${dir}/my-colours-${name}-${project}.png` });
 }
 
@@ -117,6 +118,7 @@ test('listen and colour uses the fixed key', async ({ page }) => {
   const errors = [];
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
   await openMyColours(page);
+  await shot(page, 'menu');
   await page.locator('[data-mc=listen]').click();
   await expect(page.locator('#gameTtl')).toHaveText('Number 1 is white.');
   await expect(page.locator('[data-activity=listen]')).toHaveAttribute('data-now', '1');
@@ -143,6 +145,7 @@ test('listen and colour uses the fixed key', async ({ page }) => {
   }
   await expect(page.locator('[data-activity=listen]')).toHaveAttribute('data-done', '1');
   await expect(page.locator('#gameTtl')).toHaveText('Well done!');
+  await shot(page, 'listen-done');
   const lines = await said(page);
   expect(lines.join('\n')).toContain('Number 1 is white.');
   expect(lines.join('\n')).toContain('Number 6 is yellow.');
