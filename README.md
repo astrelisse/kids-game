@@ -1,5 +1,8 @@
 # Toddler learning game (EN / RU / Cantonese) — v15
 
+## Preview: Storybook Meadow English home (not published)
+This branch is a visual preview only. The English home screen uses a painted countryside, with the same ten games as painted objects and paper labels. Play for 5 minutes, My book topics, All games, Grown-ups, home and sound stay on the home screen. Game rules, voices and lesson content are unchanged. Russian and Cantonese keep their own menus and labels.
+
 ## Classroom draft: My colours (not published)
 English only. Shapes and colours, and the Colours book topic, open **My colours**: two sitting-down activities for numbers 1–6 and white, red, black, blue and yellow. **Listen and colour** speaks the fixed key (1 white, 2 red, 3 black, 4 blue, 5 black, 6 yellow) and the child taps a crayon. **Say and colour** practises “Colour number __ __, please.” (number 1 is black) and answers “Yes, number __ is __.” Original drawings and Sonia (en-GB-SoniaNeural, a little slower, pitch +5Hz). Russian and Cantonese never show it. This draft is not part of the live site.
 
