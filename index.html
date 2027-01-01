@@ -1242,10 +1242,10 @@ body.meadow #menu{background:transparent!important}
 body.meadow #menu .top{
   display:grid!important;
   grid-template-columns:var(--tap) minmax(0,1fr) var(--tap);
-  grid-template-rows:auto auto;
+  grid-template-rows:auto;
   align-items:center;
   min-height:0;
-  padding:2px 4px 8px;
+  padding:4px 6px 2px;
   gap:8px 10px;
 }
 body.meadow #menu .top .home{grid-column:1;grid-row:1}
@@ -1255,47 +1255,66 @@ body.meadow #menu .round{
   box-shadow:0 3px 0 rgba(92,68,36,.18),0 8px 16px rgba(60,70,30,.12)!important;
   color:#8a4b2a;
 }
-body.meadow #menu .round.speak{background:#c9844a!important}
+body.meadow #menu .round.speak{background:#f6efe0!important}
 body.meadow #menu .round>svg:not(.ring){color:#8a4b2a}
-body.meadow #menu .round.speak>svg:not(.ring){color:#fff}
+body.meadow #menu .round.speak>svg:not(.ring){color:#8a4b2a}
+body.meadow #menu .round.speak svg path,
+body.meadow #menu .round.speak svg rect{fill:#8a4b2a!important;stroke:#8a4b2a!important}
 body.meadow #menuTtl{
   display:block!important;
   grid-column:2;
   grid-row:1;
   color:#b85a32!important;
   font-weight:700!important;
-  font-size:clamp(28px,5vmin,54px)!important;
-  letter-spacing:.01em;
-  text-shadow:0 1px 0 rgba(255,248,230,.9),0 2px 10px rgba(255,255,255,.4)!important;
+  font-size:clamp(30px,5.4vmin,58px)!important;
+  letter-spacing:.015em;
+  text-shadow:0 1px 0 rgba(255,248,230,.95),0 2px 12px rgba(255,255,255,.45)!important;
 }
-body.meadow #menu .v14hb.hub{
-  grid-column:1 / -1;
-  grid-row:2;
-  width:100%;
-  gap:clamp(8px,1.2vmin,14px);
-}
-body.meadow #menu .v14pill{
-  background:#f7f0e2;
-  color:#3f4a38;
-  min-height:88px;
-  height:88px;
+body.meadow #menu .v14hb.hub{display:none!important}
+body.meadow .meadow-gu{
+  position:absolute;
+  left:calc(env(safe-area-inset-left) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 10px);
+  width:var(--tap);height:var(--tap);
+  border-radius:50%;
+  background:#f6efe0;
+  color:#8a4b2a;
   box-shadow:0 3px 0 rgba(92,68,36,.16),0 6px 12px rgba(60,70,30,.10);
-  border-radius:18px 16px 18px 14px;
-  white-space:nowrap;
+  display:flex;align-items:center;justify-content:center;
+  z-index:8;
 }
-body.meadow #menu .v14pill span{white-space:nowrap}
-body.meadow #menu .v14pill{overflow:hidden}
-body.meadow #menu .v14p5{background:#c45c3e;color:#fff;flex:1.2}
-body.meadow #menu .v14bt{flex:1.15}
-body.meadow #menu .v16all{flex:1}
-body.meadow #menu .v14gu{flex:none;min-width:88px}
-body.meadow #menu .v14bt>svg.ic,
-body.meadow #menu .v16all>svg.ic{color:#6a8f4e}
-body.meadow #menu .v14gu{color:#5c5346}
-body.meadow #menu .v16all span,
-body.meadow #menu .v14gu span{display:inline!important}
-body.meadow #menu .v16all,
-body.meadow #menu .v14gu{width:auto!important;padding:0 clamp(10px,1.4vmin,16px)!important}
+body.meadow .meadow-gu svg{width:46%;height:46%;pointer-events:none}
+body.meadow .meadow-sheet{
+  position:absolute;inset:0;z-index:20;
+  background:rgba(70,86,42,.28);
+  display:none;align-items:center;justify-content:center;
+  padding:16px;
+}
+body.meadow .meadow-sheet.on{display:flex}
+body.meadow .meadow-card{
+  width:min(92vw,520px);
+  background:#f7f0e2;
+  border-radius:22px 18px 22px 16px;
+  box-shadow:0 8px 24px rgba(50,60,24,.22);
+  padding:16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+body.meadow .meadow-card button{
+  min-height:88px;
+  border-radius:16px 14px 16px 12px;
+  background:#fffaf0;
+  color:#3d4a38;
+  font:700 clamp(18px,2.6vmin,26px)/1.1 inherit;
+  display:flex;align-items:center;justify-content:center;gap:.45em;
+  box-shadow:0 2px 0 rgba(92,68,36,.14);
+  position:relative;overflow:hidden;
+}
+body.meadow .meadow-card .v14p5{background:#c45c3e;color:#fff}
+body.meadow .meadow-card .v14gu{color:#5c5346}
+body.meadow .meadow-card svg.ic{width:1.4em;height:1.4em}
+body.meadow .meadow-card .v14x{
+  min-height:88px;background:transparent;box-shadow:none;color:#6a5a48;font-size:clamp(16px,2.2vmin,22px)
+}
 body.meadow #tiles.v10hub{
   display:block!important;
   position:relative;
@@ -1343,10 +1362,10 @@ body.meadow #tiles.v10hub .hubc[data-hub=letters] .lbl,
 body.meadow #tiles.v10hub .hubc:not([data-hub=letters]) .lbl{
   background:#f7f0e2;
   color:#3d4a38!important;
-  border-radius:14px 12px 14px 11px;
-  padding:.16em .65em .2em;
+  border-radius:16px 13px 15px 12px;
+  padding:.18em .72em .22em;
   box-shadow:0 2px 0 rgba(92,68,36,.16),0 4px 10px rgba(60,70,30,.10);
-  font-size:clamp(15px,2.2vmin,26px)!important;
+  font-size:clamp(15px,2.25vmin,26px)!important;
   font-weight:700!important;
   max-width:98%;
   white-space:nowrap;
@@ -1367,48 +1386,43 @@ body.meadow .meadow-rabbit{
 }
 /* landscape: objects sit loosely along the path, like the chosen picture */
 @media (orientation:landscape){
-  body.meadow #tiles.v10hub .hubc[data-hub=letters]{left:1.2%;top:0;width:23%;height:32%}
-  body.meadow #tiles.v10hub .hubc[data-hub=numbers]{left:24.5%;top:0;width:21%;height:33%}
-  body.meadow #tiles.v10hub .hubc[data-hub=shapes]{left:46%;top:1%;width:24%;height:32%}
-  body.meadow #tiles.v10hub .hubc[data-hub=dressup]{left:72.5%;top:0;width:26%;height:34%}
-  body.meadow #tiles.v10hub .hubc[data-hub=words]{left:1.5%;top:33%;width:24%;height:32%}
-  body.meadow #tiles.v10hub .hubc[data-hub=shops]{left:34%;top:32%;width:28%;height:33%}
-  body.meadow #tiles.v10hub .hubc[data-hub=grammar]{left:73%;top:34%;width:25.5%;height:32%}
-  body.meadow #tiles.v10hub .hubc[data-hub=songs]{left:2%;top:66%;width:24%;height:33.5%}
-  body.meadow #tiles.v10hub .hubc[data-hub=cars]{left:33%;top:64%;width:29%;height:35.5%}
-  body.meadow #tiles.v10hub .hubc[data-hub=think]{left:71%;top:66%;width:27.5%;height:33.5%}
-  body.meadow .meadow-rabbit{left:58.5%;top:57%;width:13%;height:24%}
+  body.meadow #tiles.v10hub .hubc[data-hub=letters]{left:1.5%;top:0;width:24%;height:31%}
+  body.meadow #tiles.v10hub .hubc[data-hub=numbers]{left:26%;top:0;width:20%;height:32%}
+  body.meadow #tiles.v10hub .hubc[data-hub=shapes]{left:47%;top:1%;width:24%;height:29%}
+  body.meadow #tiles.v10hub .hubc[data-hub=dressup]{left:73%;top:0;width:25.5%;height:33%}
+  body.meadow #tiles.v10hub .hubc[data-hub=words]{left:1.5%;top:31%;width:26%;height:31%}
+  body.meadow #tiles.v10hub .hubc[data-hub=shops]{left:34%;top:30%;width:28%;height:32%}
+  body.meadow #tiles.v10hub .hubc[data-hub=grammar]{left:72.5%;top:33%;width:26%;height:31%}
+  body.meadow #tiles.v10hub .hubc[data-hub=songs]{left:6%;top:57.2%;width:23%;height:29.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=cars]{left:33%;top:61%;width:28%;height:36%}
+  body.meadow #tiles.v10hub .hubc[data-hub=think]{left:70.5%;top:64%;width:28%;height:34%}
+  body.meadow .meadow-rabbit{left:62.5%;top:49%;width:10.5%;height:20%}
 }
 /* portrait: two painted columns along the path */
 @media (orientation:portrait){
-  body.meadow #menu .v14pill{font-size:clamp(14px,2.3vmin,22px);padding:0 10px}
-  body.meadow #tiles.v10hub .hubc[data-hub=letters]{left:3%;top:0;width:45%;height:19.2%}
-  body.meadow #tiles.v10hub .hubc[data-hub=numbers]{left:52%;top:0;width:45%;height:19.2%}
-  body.meadow #tiles.v10hub .hubc[data-hub=shapes]{left:3%;top:19.6%;width:45%;height:19.2%}
-  body.meadow #tiles.v10hub .hubc[data-hub=dressup]{left:52%;top:19.6%;width:45%;height:19.2%}
-  body.meadow #tiles.v10hub .hubc[data-hub=words]{left:3%;top:39.2%;width:45%;height:19.2%}
-  body.meadow #tiles.v10hub .hubc[data-hub=shops]{left:52%;top:39.2%;width:45%;height:19.2%}
-  body.meadow #tiles.v10hub .hubc[data-hub=grammar]{left:3%;top:58.8%;width:45%;height:19.2%}
-  body.meadow #tiles.v10hub .hubc[data-hub=songs]{left:52%;top:58.8%;width:45%;height:19.2%}
-  body.meadow #tiles.v10hub .hubc[data-hub=cars]{left:3%;top:78.4%;width:45%;height:21%}
-  body.meadow #tiles.v10hub .hubc[data-hub=think]{left:52%;top:78.4%;width:45%;height:21%}
-  body.meadow .meadow-rabbit{left:39%;top:71%;width:22%;height:11%}
+  body.meadow #tiles.v10hub .hubc[data-hub=letters]{left:3%;top:0;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=numbers]{left:52%;top:0;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=shapes]{left:3%;top:18.8%;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=dressup]{left:52%;top:18.8%;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=words]{left:3%;top:37.6%;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=shops]{left:52%;top:37.6%;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=grammar]{left:3%;top:56.4%;width:45%;height:18.2%}
+  body.meadow #tiles.v10hub .hubc[data-hub=songs]{left:52%;top:56.4%;width:45%;height:18.2%}
+  body.meadow #tiles.v10hub .hubc[data-hub=cars]{left:2%;top:75.2%;width:44%;height:23.5%}
+  body.meadow #tiles.v10hub .hubc[data-hub=think]{left:46%;top:75.2%;width:38%;height:20.5%}
+  body.meadow .meadow-rabbit{left:39%;top:67%;width:16%;height:10%}
   body.meadow #tiles.v10hub .hubc .lbl{font-size:clamp(14px,2.5vmin,22px)!important}
+  body.meadow .meadow-gu{left:auto;right:calc(env(safe-area-inset-right) + 10px)}
 }
 /* narrow portrait: keep every home control readable and at least 88px */
 @media (orientation:portrait) and (max-width:700px){
   body.meadow #menuTtl{font-size:clamp(22px,6.2vw,32px)!important;line-height:1.05;white-space:normal}
-  body.meadow #menu .v14hb.hub{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
-  body.meadow #menu .v14pill{width:auto!important;min-width:0;flex:none;padding:0 8px!important;font-size:clamp(13px,3.4vw,18px)}
-  body.meadow #menu .v14pill span{white-space:normal;text-align:center;line-height:1.05}
-  body.meadow #menu .v14gu{min-width:0}
   body.meadow #tiles.v10hub .hubc .lbl{white-space:normal;font-size:clamp(13px,3.5vw,18px)!important;line-height:1.05;text-align:center}
 }
 /* short landscape: keep labels off the painted objects */
 @media (orientation:landscape) and (max-height:520px){
-  body.meadow #menu .top{padding:0 2px 4px;gap:4px 8px}
+  body.meadow #menu .top{padding:0 2px 2px;gap:4px 8px}
   body.meadow #menuTtl{font-size:clamp(22px,5.4vh,34px)!important}
-  body.meadow #menu .v14pill{font-size:clamp(13px,2.4vh,18px);padding:0 8px}
   body.meadow #tiles.v10hub{
     display:grid!important;
     grid-template-columns:repeat(5,minmax(0,1fr))!important;
@@ -6797,10 +6811,40 @@ goLang = function () { v14Leave(); v14RouteStop(); v14ActHide(); v14Overlays(); 
 function v14Overlays() { document.querySelectorAll('#v14demo,#v14talk,#v14next').forEach(e => e.remove()); }
 
 /* ---------- English home: "Play for 5 minutes", "My book topics", "Grown-ups" (hold) in the top bar ---------- */
+function v14MeadowChrome(on) {
+  const menu = $('#menu');
+  menu.querySelectorAll('.meadow-gu,.meadow-sheet').forEach(e => e.remove());
+  if (!on) return;
+  const gu = document.createElement('button');
+  gu.className = 'meadow-gu';
+  gu.setAttribute('aria-label', L.v14.grown);
+  gu.innerHTML = V14_ICON.grown;
+  const sheet = document.createElement('div');
+  sheet.className = 'meadow-sheet';
+  sheet.innerHTML = `<div class="meadow-card" role="dialog" aria-label="${L.v14.grown}">
+    <button class="v14p5" aria-label="${L.v14.play5}">${V14_ICON.play5}<span>${L.v14.play5}</span></button>
+    <button class="v14bt" aria-label="${L.v14.topicsLbl}">${ICON.book}<span>${L.v14.topicsLbl}</span></button>
+    <button class="v16all" aria-label="${L.v10.secs.more}">${ICON.grid}<span>${L.v10.secs.more}</span></button>
+    <button class="v14gu" aria-label="${L.v14.grown}">${V14_ICON.grown}<span>${L.v14.grown}</span></button>
+    <button class="v14x" aria-label="close">Close</button>
+  </div>`;
+  menu.appendChild(gu); menu.appendChild(sheet);
+  const open = () => { sheet.classList.add('on'); };
+  const close = () => { sheet.classList.remove('on'); };
+  tap(gu, open);
+  tap(sheet.querySelector('.v14x'), close);
+  sheet.addEventListener('pointerdown', e => { if (e.target === sheet) close(); });
+  tap(sheet.querySelector('.v14p5'), () => { close(); SFX.pop(); v14RouteStart(V14.set.topic || null); });
+  tap(sheet.querySelector('.v14bt'), () => { close(); SFX.pop(); MENU.back = null; MENU.cat = 'v14top'; goMenu(false); say(L.v14.topicsSay); });
+  tap(sheet.querySelector('.v16all'), () => { close(); SFX.pop(); MENU.back = null; MENU.cat = 'more'; goMenu(false); say(L.v10.pick.more); });
+  v14Hold(sheet.querySelector('.v14gu'), () => { close(); v14Parent('today'); });
+}
 function v14Bar(kind) {
   const top = $('#menu .top'); let hb = top.querySelector('.v14hb'); if (hb) hb.remove();
+  v14MeadowChrome(false);
   $('#menuTtl').classList.toggle('v14hide', kind === 'hub' && !document.body.classList.contains('meadow'));
   if (!kind || !isEN()) return;
+  if (kind === 'hub' && document.body.classList.contains('meadow')) { v14MeadowChrome(true); return; }
   hb = document.createElement('div'); hb.className = 'v14hb ' + kind;
   const tp = kind.startsWith('topic:') ? kind.slice(6) : null;
   hb.innerHTML = `<button class="v14pill v14p5" aria-label="${L.v14.play5}">${V14_ICON.play5}<span>${L.v14.play5}</span></button>` +
@@ -7737,6 +7781,7 @@ const v16Bar0 = v14Bar;
 v14Bar = function (kind) {
   v16Bar0(kind);
   if (kind !== 'hub' || !isEN()) return;
+  if (document.body.classList.contains('meadow')) return;
   const hb = document.querySelector('#menu .v14hb');
   if (!hb || hb.querySelector('.v16all')) return;
   const gu = hb.querySelector('.v14gu');

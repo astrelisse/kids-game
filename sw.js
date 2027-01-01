@@ -1,6 +1,6 @@
 // Beep Beep English (v14) offline helper. Keeps the game page and the English voice files after they are used once,
 // so the English games still work without internet. Russian and Cantonese files are not stored (normal network).
-const APP = 'bbe-app-v14', MEDIA = 'bbe-media-1';
+const APP = 'bbe-app-v14m3', MEDIA = 'bbe-media-1';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP).then(c => c.addAll(['./', 'index.html',
     'art/meadow/meadow-landscape.jpg', 'art/meadow/meadow-portrait.jpg',
