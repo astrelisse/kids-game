@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
     const p = u.pathname;
     if (r.mode === 'navigate' || /\/(index\.html)?$/.test(p)) { e.respondWith(page(r)); return; }
     if (/\/sounds\/voice\/en\/[0-9a-f]{8}\.mp3$/.test(p) || /\/sounds\/[a-z_]+\.mp3$/.test(p)) { e.respondWith(media(r)); return; }
-    if (/\/art\/meadow\/(?:in\/)?[a-z0-9._-]+$/.test(p)) { e.respondWith(cacheFirst(r)); return; }
+    if (/\/art\/(?:meadow\/(?:in\/)?|lny\/)[a-z0-9._-]+$/.test(p)) { e.respondWith(cacheFirst(r)); return; }
     return; // everything else: normal network
   }
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(cacheFirst(r));

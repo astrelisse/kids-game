@@ -1,5 +1,8 @@
 # Toddler learning game (EN / RU / Cantonese) — v15
 
+## Preview: Little Goat's New Year Day (not published)
+English only. A small lantern on the Storybook Meadow home opens a separate six-step story: hang the lantern, put the tangerines in the bowl, give Grandma the red packet, make a dumpling, tap the drum for the lion dance, then say Happy New Year. Original painted pictures and Sonia (en-GB-SoniaNeural, a little slower, pitch +5Hz). Russian and Cantonese never show it. This preview is not part of the live site.
+
 ## Preview: Storybook Meadow English home (not published)
 This branch is a visual preview only. The English home screen uses a painted countryside, with the same ten games as painted objects and paper labels. Home and sound stay in the corners. Play for 5 minutes, My book topics, All games and Grown-ups stay reachable from a small grown-up button, so they do not cover the meadow. English category menus and play screens use the same painted countryside, cream paper cards, painted objects and paper labels. Counting cars, shop stalls, wooden number blocks, classroom things, house furniture, nursery-rhyme pictures and treasure chests use original painted art. Game rules, voices and lesson content are unchanged. Russian and Cantonese keep their own menus and labels.
 
