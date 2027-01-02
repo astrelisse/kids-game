@@ -105,7 +105,9 @@ test('languages stay separate and the colours lesson is easy to find', async ({ 
   expect(yue).toBe(false);
 
   await openEnglish(page);
-  await page.locator('.v14bt').click();
+  await page.locator('.meadow-gu').click();
+  await expect(page.locator('.meadow-sheet.on')).toBeVisible();
+  await page.locator('.meadow-sheet .v14bt').click();
   await page.locator('[data-topic=colours]').click();
   await expect(page.locator('#tiles [data-mode]').first()).toHaveAttribute('data-mode', 'mycols');
   await expect(page.locator('[data-mode=mycols] .lbl')).toHaveText('My colours');

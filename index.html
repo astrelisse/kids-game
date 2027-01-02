@@ -55,7 +55,7 @@ button{font:inherit;border:0;margin:0;padding:0;background:none;color:inherit;cu
 .q{font-size:6vmin;font-weight:900;text-align:center;padding:1vmin 2vmin;color:#fff;text-shadow:0 .5vmin 0 rgba(0,0,0,.25);flex:none}
 .cars{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2vmin 3vmin;min-height:0;padding:1vmin}
 .carbtn{width:var(--cw);position:relative;transition:transform .2s}
-.carbtn svg{width:100%;display:block;pointer-events:none}
+.carbtn svg,.carbtn img.meadow-car{width:100%;display:block;pointer-events:none}
 .carbtn.lit{transform:scale(1.12) translateY(-1vmin)}
 .carbtn.lit svg{filter:drop-shadow(0 0 1.6vmin #fff700)}
 .badge{position:absolute;left:50%;top:-4vmin;transform:translateX(-50%) scale(0);width:8vmin;height:8vmin;border-radius:50%;background:#fff;color:#e8590c;font-size:5.5vmin;font-weight:900;display:flex;align-items:center;justify-content:center;transition:transform .2s;box-shadow:0 .5vmin 0 rgba(0,0,0,.2)}
@@ -85,7 +85,7 @@ button{font:inherit;border:0;margin:0;padding:0;background:none;color:inherit;cu
 .road::after{content:"";position:absolute;left:0;right:0;top:50%;height:1vmin;background:repeating-linear-gradient(90deg,#fff 0 6vmin,transparent 6vmin 11vmin);opacity:.7}
 .lane{position:absolute;inset:1vmin 2vmin 3vmin;display:flex;align-items:flex-end;justify-content:center;gap:1vmin;z-index:1}
 .lane .scar{width:min(11vmin,8.6vw);animation:drivein .8s ease-out both,bob .6s ease-in-out .8s infinite}
-.lane .scar svg{width:100%;pointer-events:none;display:block}
+.lane .scar svg,.lane .scar img.meadow-car{width:100%;pointer-events:none;display:block}
 .play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:26vmin;height:26vmin;border-radius:50%;background:#ff6b6b;color:#fff;font-size:13vmin;display:flex;align-items:center;justify-content:center;z-index:2}
 .play:active{transform:translate(-50%,-48%) scale(.96)}
 @keyframes drivein{from{transform:translateX(-80vw)}to{transform:translateX(0)}}
@@ -308,7 +308,7 @@ button{font:inherit;border:0;margin:0;padding:0;background:none;color:inherit;cu
 .shadow{filter:brightness(0);opacity:.28;pointer-events:none}
 .apiece{touch-action:none;z-index:5;background:rgba(255,255,255,.7);border-radius:3vmin}
 .apiece.locked,.apiece.placed{background:none}
-.apiece svg,.apiece .emo{pointer-events:none}.apiece svg{width:80%;height:80%}
+.apiece svg,.apiece .emo,.apiece img.meadow-obj{pointer-events:none}.apiece svg,.apiece img.meadow-obj{width:80%;height:80%;object-fit:contain}
 .apiece .emo{font-size:1em}
 .intobag{transform:scale(.25);opacity:0;transition:transform .6s,opacity .6s .3s,left .35s,top .35s}
 .bag{position:absolute;display:flex;align-items:center;justify-content:center;line-height:1;pointer-events:none}
@@ -366,7 +366,7 @@ button{font:inherit;border:0;margin:0;padding:0;background:none;color:inherit;cu
 @keyframes cwbnc{0%,100%{scale:1}40%{scale:1.25}}
 .cwok{box-shadow:0 0 0 1.2vmin #fff700,0 1vmin 0 rgba(0,0,0,.18)!important}
 .cwcar{position:absolute;left:0;top:0;will-change:transform;z-index:4;transform-origin:50% 50%}
-.cwcar svg{width:100%;height:100%;display:block;pointer-events:none}
+.cwcar svg,.cwcar img.meadow-car{width:100%;height:100%;display:block;pointer-events:none;object-fit:contain}
 /* word road */
 .rd{background:linear-gradient(160deg,#8ce99a,#51cf66)}
 .rd svg.rds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -380,7 +380,7 @@ button{font:inherit;border:0;margin:0;padding:0;background:none;color:inherit;cu
 .rcg .rcv{width:100%;flex:none}
 .rcg.row{flex-direction:row;align-items:flex-end;bottom:8%}
 .rcg.row .cwcard{margin:0 -1vmin 0 0}
-.rcg .rcv svg{width:100%;display:block}
+.rcg .rcv svg,.rcg .rcv img.meadow-car{width:100%;display:block;object-fit:contain}
 .rcg .cwcard{position:relative;margin-bottom:-.6vmin}
 .rcg.zoom .rcv{animation:cwzoom .9s}
 @keyframes cwzoom{0%{rotate:0deg}15%{rotate:-6deg}60%{rotate:-3deg}100%{rotate:0deg}}
@@ -390,7 +390,7 @@ button{font:inherit;border:0;margin:0;padding:0;background:none;color:inherit;cu
 .ws{background:linear-gradient(#a5d8ff 0 70%,#74c0fc 70%)}
 .wsbox{position:absolute;left:0;top:0;will-change:transform}
 .wsbox .wscv{position:absolute;left:0;top:0}
-.wsbox .wscv svg{width:100%;height:100%;display:block}
+.wsbox .wscv svg,.wsbox .wscv img.meadow-car{width:100%;height:100%;display:block;object-fit:contain}
 .wsbadge{position:absolute;background:#fff;border-radius:50%;border:.8vmin solid #343a40;display:flex;align-items:center;justify-content:center;line-height:1;overflow:hidden}
 .wsbadge .ci{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;width:84%;height:84%}
 .wsbadge .ci svg{width:100%;height:100%}
@@ -411,7 +411,7 @@ button{font:inherit;border:0;margin:0;padding:0;background:none;color:inherit;cu
 .gar .gdoor{position:absolute;inset:0;background:repeating-linear-gradient(#ffa94d 0 14%,#e8590c 14% 17%);transform-origin:50% 0;transform:scaleY(.12);transition:transform .5s ease-in}
 .gar.shut .gdoor{transform:scaleY(1)}
 .gar .gcar{position:absolute;left:8%;right:8%;bottom:4%;opacity:0}
-.gar .gcar svg{width:100%;display:block}
+.gar .gcar svg,.gar .gcar img.meadow-car{width:100%;display:block;object-fit:contain}
 .gar.shut .gcar{opacity:1}
 .gar.cone .gin{background:#495057}
 .gar .gcone{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-size:6vmin;line-height:1}
@@ -487,10 +487,10 @@ button{font:inherit;border:0;margin:0;padding:0;background:none;color:inherit;cu
 .piarea{flex:1;position:relative;min-height:0;overflow:hidden;border-radius:4vmin;touch-action:none;box-shadow:inset 0 0 0 .6vmin rgba(255,255,255,.5)}
 .piarea>svg.piscn{position:absolute;display:block;z-index:1}
 .pipc{position:absolute;left:0;top:0;z-index:5;will-change:transform;touch-action:none;cursor:grab}
-.pipc>svg,.pipc>.pin>svg{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 .8vmin 0 rgba(0,0,0,.18))}
+.pipc>svg,.pipc>.pin>svg,.pipc>img.meadow-obj,.pipc>.pin>img.meadow-obj{width:100%;height:100%;display:block;pointer-events:none;object-fit:contain;filter:drop-shadow(0 .8vmin 0 rgba(0,0,0,.18))}
 .pipc.card{background:#fff;border-radius:22%;box-shadow:0 1vmin 0 rgba(0,0,0,.16)}
-.pipc.card>svg{width:78%;height:78%;margin:11%;filter:none}
-.pipc.pidrag>svg,.pipc.pidrag>.pin>svg{filter:drop-shadow(0 2vmin .6vmin rgba(0,0,0,.25))}
+.pipc.card>svg,.pipc.card>img.meadow-obj{width:78%;height:78%;margin:11%;filter:none}
+.pipc.pidrag>svg,.pipc.pidrag>.pin>svg,.pipc.pidrag>img.meadow-obj,.pipc.pidrag>.pin>img.meadow-obj{filter:drop-shadow(0 2vmin .6vmin rgba(0,0,0,.25))}
 .pipc.gone{display:none}
 .pitray{position:absolute;border-radius:3.5vmin;z-index:1}
 .pitray.wood{background:linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px) 0 0/40px 100%,#e9b872;border:1vmin solid #a0673a;box-shadow:inset 0 0 0 .5vmin #f5d29c}
@@ -1231,6 +1231,681 @@ button.big{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .mc-pick{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
   .mc-box{width:min(46%,300px);height:min(34%,180px)}
 }
+/* ================= Storybook Meadow preview: English home only ================= */
+body.meadow{
+  background:#8fbf6a url('art/meadow/meadow-landscape.jpg') center/cover no-repeat!important;
+}
+@media (orientation:portrait){
+  body.meadow{background-image:url('art/meadow/meadow-portrait.jpg')!important}
+}
+body.meadow #menu{background:transparent!important}
+body.meadow #menu .top{
+  display:grid!important;
+  grid-template-columns:var(--tap) minmax(0,1fr) var(--tap);
+  grid-template-rows:auto;
+  align-items:center;
+  min-height:0;
+  padding:4px 6px 2px;
+  gap:8px 10px;
+}
+body.meadow #menu .top .home{grid-column:1;grid-row:1}
+body.meadow #menu .top .speak{grid-column:3;grid-row:1}
+body.meadow #menu .round{
+  background:#f6efe0!important;
+  box-shadow:0 3px 0 rgba(92,68,36,.18),0 8px 16px rgba(60,70,30,.12)!important;
+  color:#8a4b2a;
+}
+body.meadow #menu .round.speak{background:#f6efe0!important}
+body.meadow #menu .round>svg:not(.ring){color:#8a4b2a}
+body.meadow #menu .round.speak>svg:not(.ring){color:#8a4b2a}
+body.meadow #menu .round.speak svg path,
+body.meadow #menu .round.speak svg rect{fill:#8a4b2a!important;stroke:#8a4b2a!important}
+body.meadow #menuTtl{
+  display:block!important;
+  grid-column:2;
+  grid-row:1;
+  color:#b85a32!important;
+  font-weight:700!important;
+  font-size:clamp(30px,5.4vmin,58px)!important;
+  letter-spacing:.015em;
+  text-shadow:0 1px 0 rgba(255,248,230,.95),0 2px 12px rgba(255,255,255,.45)!important;
+}
+body.meadow #menu .v14hb.hub{display:none!important}
+body.meadow .meadow-gu{
+  position:absolute;
+  left:calc(env(safe-area-inset-left) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 10px);
+  width:var(--tap);height:var(--tap);
+  border-radius:50%;
+  background:#f6efe0;
+  color:#8a4b2a;
+  box-shadow:0 3px 0 rgba(92,68,36,.16),0 6px 12px rgba(60,70,30,.10);
+  display:flex;align-items:center;justify-content:center;
+  z-index:8;
+}
+body.meadow .meadow-gu svg{width:46%;height:46%;pointer-events:none}
+body.meadow .meadow-sheet{
+  position:absolute;inset:0;z-index:20;
+  background:rgba(70,86,42,.28);
+  display:none;align-items:center;justify-content:center;
+  padding:16px;
+}
+body.meadow .meadow-sheet.on{display:flex}
+body.meadow .meadow-card{
+  width:min(92vw,520px);
+  background:#f7f0e2;
+  border-radius:22px 18px 22px 16px;
+  box-shadow:0 8px 24px rgba(50,60,24,.22);
+  padding:16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+body.meadow .meadow-card button{
+  min-height:88px;
+  border-radius:16px 14px 16px 12px;
+  background:#fffaf0;
+  color:#3d4a38;
+  font:700 clamp(18px,2.6vmin,26px)/1.1 inherit;
+  display:flex;align-items:center;justify-content:center;gap:.45em;
+  box-shadow:0 2px 0 rgba(92,68,36,.14);
+  position:relative;overflow:hidden;
+}
+body.meadow .meadow-card .v14p5{background:#c45c3e;color:#fff}
+body.meadow .meadow-card .v14gu{color:#5c5346}
+body.meadow .meadow-card svg.ic{width:1.4em;height:1.4em}
+body.meadow .meadow-card .v14x{
+  min-height:88px;background:transparent;box-shadow:none;color:#6a5a48;font-size:clamp(16px,2.2vmin,22px)
+}
+body.meadow #tiles.v10hub{
+  display:block!important;
+  position:relative;
+  padding:0 2px 4px!important;
+  gap:0!important;
+  overflow:hidden;
+}
+body.meadow #tiles.v10hub .hubc{
+  position:absolute;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:18px!important;
+  overflow:visible!important;
+  padding:0 2px 2px!important;
+  gap:2px!important;
+  min-width:88px;
+  min-height:88px;
+  justify-content:flex-end!important;
+  z-index:2;
+}
+body.meadow #tiles.v10hub .hubc .v10art,
+body.meadow #tiles.v10hub .hubc[data-hub=letters] .v10art{
+  width:100%!important;
+  height:auto!important;
+  flex:1 1 auto;
+  min-height:0;
+  background:none!important;
+  border-radius:0!important;
+  display:flex!important;
+  align-items:flex-end;
+  justify-content:center;
+}
+body.meadow #tiles.v10hub .hubc .v10art img{
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  object-position:center bottom;
+  pointer-events:none;
+  filter:drop-shadow(0 5px 7px rgba(50,60,24,.22));
+}
+body.meadow #tiles.v10hub .hubc .lbl,
+body.meadow #tiles.v10hub .hubc[data-hub=letters] .lbl,
+body.meadow #tiles.v10hub .hubc:not([data-hub=letters]) .lbl{
+  background:#f7f0e2;
+  color:#3d4a38!important;
+  border-radius:16px 13px 15px 12px;
+  padding:.18em .72em .22em;
+  box-shadow:0 2px 0 rgba(92,68,36,.16),0 4px 10px rgba(60,70,30,.10);
+  font-size:clamp(15px,2.25vmin,26px)!important;
+  font-weight:700!important;
+  max-width:98%;
+  white-space:nowrap;
+  position:relative;
+  z-index:3;
+}
+body.meadow #tiles.v10hub .v10badge{
+  top:4px;right:6px;
+  background:#f7f0e2;
+  box-shadow:0 2px 0 rgba(92,68,36,.14);
+}
+body.meadow .meadow-rabbit{
+  position:absolute;
+  pointer-events:none;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 6px rgba(50,60,24,.18));
+  z-index:1;
+}
+/* landscape: objects sit loosely along the path, like the chosen picture */
+@media (orientation:landscape){
+  body.meadow #tiles.v10hub .hubc[data-hub=letters]{left:1.5%;top:0;width:24%;height:31%}
+  body.meadow #tiles.v10hub .hubc[data-hub=numbers]{left:26%;top:0;width:20%;height:32%}
+  body.meadow #tiles.v10hub .hubc[data-hub=shapes]{left:47%;top:1%;width:24%;height:29%}
+  body.meadow #tiles.v10hub .hubc[data-hub=dressup]{left:73%;top:0;width:25.5%;height:33%}
+  body.meadow #tiles.v10hub .hubc[data-hub=words]{left:1.5%;top:31%;width:26%;height:31%}
+  body.meadow #tiles.v10hub .hubc[data-hub=shops]{left:34%;top:30%;width:28%;height:32%}
+  body.meadow #tiles.v10hub .hubc[data-hub=grammar]{left:72.5%;top:33%;width:26%;height:31%}
+  body.meadow #tiles.v10hub .hubc[data-hub=songs]{left:6%;top:57.2%;width:23%;height:29.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=cars]{left:33%;top:61%;width:28%;height:36%}
+  body.meadow #tiles.v10hub .hubc[data-hub=think]{left:70.5%;top:64%;width:28%;height:34%}
+  body.meadow .meadow-rabbit{left:62.5%;top:49%;width:10.5%;height:20%}
+}
+/* portrait: two painted columns along the path */
+@media (orientation:portrait){
+  body.meadow #tiles.v10hub .hubc[data-hub=letters]{left:3%;top:0;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=numbers]{left:52%;top:0;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=shapes]{left:3%;top:18.8%;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=dressup]{left:52%;top:18.8%;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=words]{left:3%;top:37.6%;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=shops]{left:52%;top:37.6%;width:45%;height:18.4%}
+  body.meadow #tiles.v10hub .hubc[data-hub=grammar]{left:3%;top:56.4%;width:45%;height:18.2%}
+  body.meadow #tiles.v10hub .hubc[data-hub=songs]{left:52%;top:56.4%;width:45%;height:18.2%}
+  body.meadow #tiles.v10hub .hubc[data-hub=cars]{left:2%;top:75.2%;width:44%;height:23.5%}
+  body.meadow #tiles.v10hub .hubc[data-hub=think]{left:46%;top:75.2%;width:38%;height:20.5%}
+  body.meadow .meadow-rabbit{left:39%;top:67%;width:16%;height:10%}
+  body.meadow #tiles.v10hub .hubc .lbl{font-size:clamp(14px,2.5vmin,22px)!important}
+  body.meadow .meadow-gu{left:auto;right:calc(env(safe-area-inset-right) + 10px)}
+}
+/* narrow portrait: keep every home control readable and at least 88px */
+@media (orientation:portrait) and (max-width:700px){
+  body.meadow #menuTtl{font-size:clamp(22px,6.2vw,32px)!important;line-height:1.05;white-space:normal}
+  body.meadow #tiles.v10hub .hubc .lbl{white-space:normal;font-size:clamp(13px,3.5vw,18px)!important;line-height:1.05;text-align:center}
+}
+/* short landscape: keep labels off the painted objects */
+@media (orientation:landscape) and (max-height:520px){
+  body.meadow #menu .top{padding:0 2px 2px;gap:4px 8px}
+  body.meadow #menuTtl{font-size:clamp(22px,5.4vh,34px)!important}
+  body.meadow #tiles.v10hub{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:1fr 1fr!important;
+    gap:4px 6px!important;
+  }
+  body.meadow #tiles.v10hub .hubc{
+    position:relative!important;
+    left:auto!important;top:auto!important;width:auto!important;height:auto!important;
+    min-height:88px;
+  }
+  body.meadow #tiles.v10hub .hubc .lbl{font-size:clamp(12px,2.6vh,16px)!important;padding:.1em .4em .12em}
+  body.meadow .meadow-rabbit{display:none}
+}
+/* ================= Storybook Meadow preview: English inside screens ================= */
+body.meadow-in{
+  background:#d7c7a4 url('art/meadow/meadow-landscape.jpg') center/cover no-repeat!important;
+  color:#3d4a38!important;
+}
+@media (orientation:portrait){
+  body.meadow-in{background-image:url('art/meadow/meadow-portrait.jpg')!important}
+}
+body.meadow-in #menu{
+  background:linear-gradient(180deg,rgba(247,240,226,.28),rgba(243,234,215,.46))!important;
+}
+body.meadow-in #game{
+  background:linear-gradient(180deg,rgba(247,240,226,.78),rgba(243,234,215,.88))!important;
+}
+body.meadow-in .top .round,
+body.meadow-in #menu .round,
+body.meadow-in #game .round{
+  background:#f6efe0!important;
+  box-shadow:0 3px 0 rgba(92,68,36,.18),0 8px 16px rgba(60,70,30,.12)!important;
+  color:#8a4b2a;
+}
+body.meadow-in .round.speak{background:#f6efe0!important}
+body.meadow-in .round>svg:not(.ring){color:#8a4b2a}
+body.meadow-in .round.speak svg path,
+body.meadow-in .round.speak svg rect{fill:#8a4b2a!important;stroke:#8a4b2a!important}
+body.meadow-in .ttl,
+body.meadow-in #menuTtl,
+body.meadow-in #gameTtl{
+  color:#8a4b2a!important;
+  font-weight:700!important;
+  text-shadow:0 1px 0 rgba(255,248,230,.95),0 2px 10px rgba(255,255,255,.4)!important;
+}
+body.meadow-in #gameTtl.task{
+  background:#f7f0e2!important;
+  color:#3d4a38!important;
+  box-shadow:0 3px 0 rgba(92,68,36,.12),0 8px 16px rgba(60,70,30,.08)!important;
+  border-radius:22px!important;
+}
+body.meadow-in #menu #tiles .tile.v10c{
+  background:rgba(247,240,226,.94)!important;
+  box-shadow:0 3px 0 rgba(92,68,36,.14),0 10px 18px rgba(60,70,30,.10)!important;
+  border-radius:22px!important;
+  padding:8px 8px 10px!important;
+  gap:6px!important;
+}
+body.meadow-in #menu #tiles .v10art{
+  background:transparent!important;
+  border-radius:16px!important;
+  width:min(70cqh,90cqw)!important;
+  height:min(64cqh,90cqw)!important;
+  overflow:hidden;
+}
+body.meadow-in #menu #tiles .v10art img.meadow-pic{
+  width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;pointer-events:none;
+}
+body.meadow-in #menu #tiles .tile.v10c .lbl{
+  background:#f7f0e2;
+  color:#3d4a38!important;
+  border-radius:999px;
+  padding:.12em .6em .16em;
+  box-shadow:0 1px 0 rgba(92,68,36,.10);
+  font-weight:700!important;
+}
+body.meadow-in .v10badge{background:#efe2c8!important;color:#5c5346!important}
+body.meadow-in .card,
+body.meadow-in .lcard,
+body.meadow-in .anb,
+body.meadow-in .bra,
+body.meadow-in .choice,
+body.meadow-in .sub,
+body.meadow-in .tool,
+body.meadow-in .arw,
+body.meadow-in .bigl,
+body.meadow-in .thc,
+body.meadow-in .npk,
+body.meadow-in .opt,
+body.meadow-in .cwopt,
+body.meadow-in .stk,
+body.meadow-in .pzpic,
+body.meadow-in .cwnext,
+body.meadow-in .cwsb,
+body.meadow-in .play2,
+body.meadow-in .rhtile,
+body.meadow-in .v11tab,
+body.meadow-in .v11card,
+body.meadow-in .v12shop,
+body.meadow-in .v15card,
+body.meadow-in .v15tc,
+body.meadow-in .v15mini,
+body.meadow-in .v15icard,
+body.meadow-in .v15ecard,
+body.meadow-in .v14dbox,
+body.meadow-in .mc-pickc,
+body.meadow-in .mc-again,
+body.meadow-in .mc-other,
+body.meadow-in .bubble,
+body.meadow-in .item,
+body.meadow-in .lvl,
+body.meadow-in .cwd{
+  background:#f7f0e2!important;
+  color:#3d4a38!important;
+  box-shadow:0 3px 0 rgba(92,68,36,.12),0 8px 14px rgba(60,70,30,.08)!important;
+  border:0!important;
+}
+body.meadow-in .v12shop .lbl,
+body.meadow-in .v15mini em{
+  background:#f7f0e2!important;
+  color:#3d4a38!important;
+}
+body.meadow-in .bjoin,
+body.meadow-in .board,
+body.meadow-in .shopbox,
+body.meadow-in .piarea,
+body.meadow-in .rhbox,
+body.meadow-in .cwbox,
+body.meadow-in .sbgrid,
+body.meadow-in .lmwrap,
+body.meadow-in .lfwrap,
+body.meadow-in .lpanel,
+body.meadow-in .canwrap{
+  background:rgba(247,240,226,.82)!important;
+  box-shadow:0 3px 0 rgba(92,68,36,.08)!important;
+}
+body.meadow-in .q,
+body.meadow-in .lq,
+body.meadow-in .lfq,
+body.meadow-in .rhttl{
+  color:#3d4a38!important;
+}
+body.meadow-in .ear{background:#c4784a!important}
+body.meadow-in .sub.on,
+body.meadow-in .tool.on,
+body.meadow-in .v11tab.on{box-shadow:0 0 0 4px #c4784a,0 3px 0 rgba(92,68,36,.12)!important}
+body.meadow-in .right{box-shadow:0 0 0 5px #7ea36a,0 3px 0 rgba(92,68,36,.12)!important}
+body.meadow-in .v14ov{background:rgba(74,62,40,.28)!important}
+body.meadow-in .mc-sheet{background:#efe4cc!important;box-shadow:inset 0 0 0 6px #c4b08a!important}
+body.meadow-in .mc-cry{background:#f7f0e2!important;box-shadow:0 3px 0 rgba(92,68,36,.12)!important}
+body.meadow-in .mc-num{
+  border-color:#8a6840!important;
+  background:#f7f0e2!important;
+  color:#3d4a38!important;
+  box-shadow:inset 0 0 0 5px #c4b08a!important;
+}
+body.meadow-in .mc-num[data-filled=white]{background:#fff!important;color:#3d4a38!important;box-shadow:inset 0 0 0 5px #c4b08a!important}
+body.meadow-in .mc-num[data-filled=red]{background:#e5484d!important;color:#3d4a38!important}
+body.meadow-in .mc-num[data-filled=black]{background:#2c2c2c!important;color:#fff!important}
+body.meadow-in .mc-num[data-filled=blue]{background:#2f6fed!important;color:#fff!important}
+body.meadow-in .mc-num[data-filled=yellow]{background:#ffd23a!important;color:#3d4a38!important}
+body.meadow-in .mc-num.now{box-shadow:inset 0 0 0 5px #c4b08a,0 0 0 7px #c4784a!important}
+body.meadow-in .mc-pickc .lbl,
+body.meadow-in .mc-digit,
+body.meadow-in .mc-again,
+body.meadow-in .mc-other{color:#3d4a38!important}
+body.meadow-in .mc-pickart svg rect[fill="#d7e4f2"],
+body.meadow-in .mc-pickart svg circle[fill="#d7e4f2"],
+body.meadow-in .mc-pickart svg path[fill="#d7e4f2"]{fill:#f3e6cc!important}
+body.meadow-in .mc-pickart svg [stroke="#25304f"]{stroke:#8a6840!important}
+body.meadow-in .mc-pickart svg text[fill="#25304f"]{fill:#3d4a38!important}
+body.meadow-in .mc-spl .blob{stroke:#8a6840!important}
+body.meadow-in .mc-spl .blob[fill="#d7e4f2"]{fill:#f3e6cc!important}
+body.meadow-in .scsign{background:#8a6840!important;color:#f7f0e2!important}
+body.meadow-in .schead{background:#efe2c8!important;color:#3d4a38!important}
+body.meadow-in .v11tag{background:#c4784a!important;color:#fff8ee!important}
+body.meadow-in .scitem{background:#f7f0e2!important;color:#3d4a38!important}
+body.meadow-in .scnm{color:#3d4a38!important}
+body.meadow-in .rbpic,
+body.meadow-in .rbopt,
+body.meadow-in .rbtile,
+body.meadow-in .rbline,
+body.meadow-in .cwcard,
+body.meadow-in .cwlv,
+body.meadow-in .pot,
+body.meadow-in .cwrb,
+body.meadow-in .pibubble,
+body.meadow-in .pipc.card,
+body.meadow-in .wsbadge,
+body.meadow-in .pkcount,
+body.meadow-in .rpcard,
+body.meadow-in .miopt,
+body.meadow-in .mibill,
+body.meadow-in .mitraysum,
+body.meadow-in .scsec,
+body.meadow-in .scitem,
+body.meadow-in .v11say,
+body.meadow-in .miitem,
+body.meadow-in .rpbub,
+body.meadow-in .rpitem,
+body.meadow-in .apiece,
+body.meadow-in .v11dot,
+body.meadow-in .fbcard,
+body.meadow-in .fbwrap{
+  background:#f7f0e2!important;
+  color:#3d4a38!important;
+  box-shadow:0 3px 0 rgba(92,68,36,.12),0 8px 14px rgba(60,70,30,.08)!important;
+  border:0!important;
+}
+body.meadow-in .fbcard .lbl,
+body.meadow-in .v12shop .lbl{
+  background:#f7f0e2!important;
+  color:#3d4a38!important;
+  border-radius:999px;
+  box-shadow:0 1px 0 rgba(92,68,36,.10);
+}
+body.meadow-in .scsec{border-top:0!important;border-left:0!important}
+body.meadow-in .rbslot .rbtile{background:#efe2c8!important}
+body.meadow-in .rbline.done .rbtile{background:#e4efd8!important}
+body.meadow-in .cwarea,
+body.meadow-in .rd,
+body.meadow-in .rc,
+body.meadow-in .ws,
+body.meadow-in .pkz,
+body.meadow-in .pt,
+body.meadow-in .scene,
+body.meadow-in .sc-farm,
+body.meadow-in .sc-pets,
+body.meadow-in .sc-zoo,
+body.meadow-in .sc-school,
+body.meadow-in .piarea.hat,
+body.meadow-in .piarea.scene,
+body.meadow-in .piarea.scene.farm,
+body.meadow-in .piarea.scene.street,
+body.meadow-in .piarea.cart,
+body.meadow-in .piarea.dress{
+  background:rgba(247,240,226,.78)!important;
+}
+body.meadow-in .piarea.dress::after{background:#d7b48a!important;border-top-color:#b08960!important}
+body.meadow-in .rlane{background:#8a7a62!important;border-color:#c4b08a!important}
+body.meadow-in .mud{background:radial-gradient(circle at 35% 35%,#c4a574,#8a6840 60%,#6b5344)!important}
+body.meadow-in .lyrics{
+  background:rgba(247,240,226,.88);
+  border-radius:22px;
+  padding:12px 18px;
+  margin:8px 4px 10px;
+  box-shadow:0 3px 0 rgba(92,68,36,.10);
+}
+body.meadow-in .line{
+  color:#5c5346!important;
+  opacity:.72;
+  text-shadow:none!important;
+}
+body.meadow-in .line.now{
+  color:#3d4a38!important;
+  opacity:1;
+}
+body.meadow-in .road{
+  background:#8a7a62!important;
+  border-top-color:#c4b08a!important;
+}
+body.meadow-in .play{
+  background:#c4784a!important;
+  color:#fff8ee!important;
+  box-shadow:0 4px 0 rgba(92,68,36,.22),0 10px 18px rgba(60,70,30,.12)!important;
+}
+body.meadow-in .q,
+body.meadow-in .lq,
+body.meadow-in .lfq,
+body.meadow-in .rhttl,
+body.meadow-in .rbsent{
+  color:#3d4a38!important;
+}
+body.meadow-in .carbtn{
+  background:#f7f0e2;
+  border-radius:18px;
+  padding:6px 8px 4px;
+  box-shadow:0 3px 0 rgba(92,68,36,.12);
+}
+body.meadow-in .carbtn img.meadow-car{border-radius:12px}
+body.meadow-in .carbtn.lit img.meadow-car{filter:drop-shadow(0 0 1.2vmin #e6c36a)}
+body.meadow-in .badge{background:#f7f0e2!important;color:#8a4b2a!important;box-shadow:0 2px 0 rgba(92,68,36,.16)!important}
+body.meadow-in .scar img.meadow-car{width:100%;height:100%;object-fit:contain;display:block}
+body.meadow-in .pibowl path[fill="#4dc4e8"]{fill:#8eae9a!important}
+body.meadow-in .pibowl path[fill="#e3fafc"]{fill:#eef4ea!important}
+body.meadow-in .pibowl path[stroke="#2f9e44"]{stroke:#6d8a5a!important}
+body.meadow-in .pibowl path[fill="#ffd8a8"]{fill:#e6d3b0!important}
+body.meadow-in .pibowl path[stroke="#c5f6fa"]{stroke:#efe4cc!important}
+body.meadow-in .pitray.wood{background:linear-gradient(180deg,#e7d3ad,#d2b48a)!important;border-color:#8a6840!important}
+body.meadow-in .v12front img.meadow-pic{
+  width:100%;height:100%;max-height:340px;object-fit:contain;display:block;pointer-events:none;border-radius:16px;
+}
+body.meadow-in .op{color:#8a4b2a!important;text-shadow:none!important}
+body.meadow-in .slot.empty::after{border-color:#c4b08a!important}
+body.meadow-in .piarea.fish{background:rgba(247,240,226,.78)!important}
+body.meadow-in .pitray.pond{
+  background:linear-gradient(180deg,#e7d7b4,#d7c19a)!important;
+  border-color:#8a6840!important;
+  box-shadow:inset 0 0 0 1vmin #f3e6cc!important;
+}
+body.meadow-in .picurt path[fill="#e03131"]{fill:#b56a45!important}
+body.meadow-in .picurt path[stroke="#a51111"]{stroke:#8a4b2a!important}
+body.meadow-in .piarea.hat svg path[fill="#7b4ddb"]{fill:#c4a574!important}
+body.meadow-in .piarea.hat svg path[fill="#9775fa"]{stroke:#e6d3b0!important}
+body.meadow-in .piarea.hat svg path[fill="#f15bb5"]{fill:#c4784a!important}
+body.meadow-in .piarea.hat svg path[fill="#5f3dc4"]{fill:#8a6840!important}
+body.meadow-in .piarea.hat svg ellipse[fill="#4c2a9e"]{fill:#6b5344!important}
+body.meadow-in svg [stroke="#2b2d42"],
+body.meadow-in svg [stroke="#333"],
+body.meadow-in svg [stroke="#222"],
+body.meadow-in svg [stroke="#212529"]{stroke:#6b5344!important}
+body.meadow-in .lyrics{padding-bottom:2vmin}
+body.meadow-in .play{
+  top:auto;bottom:2.2%;
+  transform:translate(-50%,0);
+  width:14vmin;height:14vmin;
+  border-radius:22px;
+  z-index:3;
+}
+body.meadow-in .play:active{transform:translate(-50%,1%) scale(.96)}
+body.meadow-in .fl{
+  background:rgba(247,240,226,.88)!important;
+  box-shadow:0 .4vmin 0 rgba(92,68,36,.12)!important;
+}
+body.meadow-in .fl .gl,
+body.meadow-in .bigl,
+body.meadow-in .tl{
+  color:#8a4b2a!important;
+  text-shadow:none!important;
+}
+body.meadow-in .np,
+body.meadow-in .pk{
+  background:#f3e6cc!important;
+  color:#8a4b2a!important;
+  text-shadow:none!important;
+  box-shadow:0 3px 0 rgba(92,68,36,.14)!important;
+  border-radius:18px!important;
+}
+body.meadow-in .pk.on{box-shadow:0 0 0 .7vmin #c4784a,0 3px 0 rgba(92,68,36,.14)!important}
+body.meadow-in .dt{background:rgba(138,104,64,.22)!important}
+body.meadow-in .dt.on{background:#c4784a!important;box-shadow:none!important}
+body.meadow-in .tbk{background:#c4a574!important}
+body.meadow-in .v15tc,
+body.meadow-in .v15intro,
+body.meadow-in .v15game,
+body.meadow-in .v15end,
+body.meadow-in .v15big,
+body.meadow-in .v15lt{
+  --lc:#8a4b2a!important;
+  --ls:#f3e6cc!important;
+}
+body.meadow-in .v15icard{border-color:#c4b08a!important}
+body.meadow-in .v15big.chip{background:#f7f0e2!important}
+body.meadow-in .pkz{background:rgba(247,240,226,.78)!important}
+body.meadow-in .gar{
+  background:#f3e2c4!important;
+  border-color:#8a6840!important;
+}
+body.meadow-in .gar .gnum{background:#f3e2c4!important;color:#8a4b2a!important}
+body.meadow-in .gar .gin{background:#6b5344!important}
+body.meadow-in .gar.cone .gin{background:#5c4a3a!important}
+body.meadow-in .gar .gdoor{background:repeating-linear-gradient(#c4a574 0 14%,#8a6840 14% 17%)!important}
+body.meadow-in .pksign{
+  background:#8a6840!important;
+  border-color:#f7f0e2!important;
+  box-shadow:0 .6vmin 0 rgba(92,68,36,.18)!important;
+}
+body.meadow-in .pkcount{
+  background:#f7f0e2!important;
+  color:#8a4b2a!important;
+  box-shadow:0 .6vmin 0 rgba(92,68,36,.16)!important;
+}
+body.meadow-in img.meadow-obj{
+  width:78%;height:78%;object-fit:contain;display:block;margin:auto;pointer-events:none;
+}
+body.meadow-in .meadow-num{
+  display:flex;align-items:center;justify-content:center;
+  width:68%;height:68%;margin:auto;
+  background:linear-gradient(180deg,#f3e2c4,#e2c89a);
+  border-radius:22%;
+  color:#8a4b2a;
+  font-size:clamp(42px,9vmin,92px);
+  font-weight:700;
+  box-shadow:inset 0 0 0 3px #c4b08a,0 3px 0 rgba(92,68,36,.12);
+  pointer-events:none;
+}
+body.meadow-in .cwcard .meadow-num{width:78%;height:78%;font-size:calc(var(--s) * .48)}
+body.meadow-in .meadow-blob{
+  display:block;width:76%;height:76%;margin:auto;border-radius:48% 52% 46% 54%;
+  box-shadow:inset 0 0 0 3px rgba(138,104,64,.28),0 3px 0 rgba(92,68,36,.10);
+  pointer-events:none;
+}
+body.meadow-in .cwcar img.meadow-car,
+body.meadow-in #ptcar img.meadow-car{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+body.meadow-in .lcard img.meadow-obj{width:72%;height:68%}
+body.meadow-in .shadow img.meadow-obj{filter:brightness(0);opacity:.28}
+body.meadow-in img.meadow-kid{
+  width:100%;height:100%;max-height:52vh;object-fit:contain;display:block;margin:auto;pointer-events:none;
+}
+body.meadow-in img.meadow-bear{
+  width:100%;height:100%;max-height:62vh;object-fit:contain;display:block;margin:auto;pointer-events:none;
+}
+body.meadow-in .meadow-kidwith{
+  display:flex;align-items:flex-end;justify-content:center;gap:4%;width:100%;height:100%;
+}
+body.meadow-in .meadow-kidwith img.meadow-face{
+  width:58%;height:88%;object-fit:contain;display:block;pointer-events:none;
+}
+body.meadow-in .meadow-kidwith svg{width:36%;height:70%;pointer-events:none}
+body.meadow-in .thsz{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+}
+body.meadow-in .thsz img.meadow-obj,
+body.meadow-in .thsz svg.art,
+body.meadow-in .thsz .emoc{
+  width:calc(78% * var(--s,1));height:calc(78% * var(--s,1));font-size:calc(2.4em * var(--s,1));
+}
+body.meadow-in img.meadow-fish{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+body.meadow-in img.meadow-robot{width:100%;height:100%;max-height:42vh;object-fit:contain;display:block;margin:auto;pointer-events:none}
+body.meadow-in .v15hero img.meadow-obj,
+body.meadow-in .v15mini img.meadow-obj,
+body.meadow-in .v15card img.meadow-obj,
+body.meadow-in .v15tart img.meadow-obj{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+body.meadow-in .apiece{background:rgba(247,240,226,.88)!important}
+body.meadow-in .pipc.card{background:#f7f0e2!important}
+body.meadow-in .piarea.hat svg [stroke-width="9"],
+body.meadow-in .piarea.hat svg [stroke-width="8"],
+body.meadow-in .piarea.hat svg [stroke-width="7"]{stroke-width:2.6!important}
+body.meadow-in .piarea.hat .hslot path{stroke:#f7f0e2!important;stroke-width:3!important}
+body.meadow-in .piarea.hat svg path[stroke="#212529"]{stroke:#6b5344!important}
+body.meadow-in .piarea.scene svg [stroke-width="6"],
+body.meadow-in .piarea.scene svg [stroke-width="5"]{stroke-width:2.4!important}
+body.meadow-in .piarea.scene svg rect[fill="#9be7ff"],
+body.meadow-in .piarea.scene svg rect[fill="#a5e3ff"],
+body.meadow-in .piarea.scene svg rect[fill="#bde9ff"]{fill:#d7e4d4!important}
+body.meadow-in .piarea.scene svg path[fill="#2bb3e6"]{fill:#7eaa9a!important}
+body.meadow-in .piarea.cart svg path[stroke="#ff595e"],
+body.meadow-in .piarea.cart svg g[stroke="#ff595e"]{stroke:#c4784a!important}
+body.meadow-in .piarea.cart svg path[fill="#ffe3e3"]{fill:#f3e6cc!important}
+body.meadow-in .pishelf{background:#f3e6cc!important;border-color:#8a6840!important}
+body.meadow-in .pishelf i{background:#8a6840!important;border-top-color:#6b5344!important}
+body.meadow-in .cwcard svg path[stroke-width="4"]{stroke-width:2.2!important}
+body.meadow-in .pt{background:rgba(247,240,226,.78)!important}
+body.meadow-in .cwres{background:rgba(74,62,40,.22)!important}
+body.meadow-in .cwrb{background:#f7f0e2!important;color:#3d4a38!important}
+body.meadow-in .anb .emoc,
+body.meadow-in .card .emoc,
+body.meadow-in .wcard .emoc,
+body.meadow-in .thing .emoc{
+  background:transparent!important;
+  width:86%!important;height:86%!important;
+}
+body.meadow-in .thing{background:transparent!important}
+body.meadow-in .roomv{background:#f3e6cc!important}
+body.meadow-in .bag img.meadow-obj{width:100%;height:100%}
+body.meadow-in .rhtile .ri,
+body.meadow-in .rhttl{display:flex;align-items:center;justify-content:center;gap:.35em}
+body.meadow-in .rhtile .ri img.meadow-obj,
+body.meadow-in .rhpic img.meadow-obj{width:min(18vmin,92px);height:min(18vmin,92px)}
+body.meadow-in .rhpic span{display:inline-flex;align-items:center;justify-content:center}
+body.meadow-in .piarea.chest{background:rgba(247,240,226,.78)!important}
+body.meadow-in .pichest img.meadow-chest{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+body.meadow-in .pichest .meadow-chlbl{
+  position:absolute;left:24%;right:24%;top:40%;height:32%;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+  background:#f7f0e2;border-radius:12px;color:#8a4b2a;font-weight:700;
+  font-size:clamp(22px,5.4vmin,48px);box-shadow:0 2px 0 rgba(92,68,36,.12);
+  pointer-events:none;
+}
+body.meadow-in .pichest.open img.meadow-chest{transform:translateY(-6%) scale(1.04)}
+body.meadow-in .pipc img.meadow-obj{width:100%;height:100%}
+body.meadow-in .piarea.tree svg circle[fill="#69c043"]{fill:#8faf6e!important;stroke:#6d7f52!important;stroke-width:3!important}
+body.meadow-in .piarea.tree svg path[fill="#79c84a"]{fill:#9bb57a!important}
+body.meadow-in .piarea.tree svg path[stroke="#2b2d42"],
+body.meadow-in .piarea.tree svg path[stroke-width="7"],
+body.meadow-in .piarea.tree svg path[stroke-width="5"]{stroke:#6b5344!important;stroke-width:2.6!important}
+body.meadow-in .piarea.tree svg path[fill="#51b83a"],
+body.meadow-in .piarea.tree svg path[fill="#2f9e44"]{fill:#7ea36a!important;stroke:#6b5344!important;stroke-width:2.4!important}
+body.meadow-in .house image{pointer-events:none}
+@media (orientation:portrait){
+  body.meadow-in #menu #tiles .tile.v10c .lbl{font-size:clamp(16px,3.2vw,28px)!important}
+}
 
 </style>
 </head>
@@ -1932,6 +2607,81 @@ function friendSVG(parts, maxN) {
     <text x="38" y="${fy - 41}" text-anchor="middle" font-size="22" font-weight="900" font-family="Arial Rounded MT Bold,Arial,sans-serif" fill="#333">${total}</text></svg>`;
   return s;
 }
+const MEADOW_CARS = ['red', 'yellow', 'peach', 'blue', 'green', 'orange'];
+const MEADOW_ROAD_CARS = ['red', 'blue', 'yellow', 'green', 'orange', 'purple', 'pink'];
+function meadowOn() { return !!(L && L.key === 'en' && document.body.classList.contains('meadow-in')); }
+const MEADOW_OBJ = new Set('ant apple arm bear car kite octopus cow horse sheep pig chicken rooster duck goat donkey dog fish cat rabbit bird hamster mouse tortoise lion tiger elephant monkey giraffe zebra hippo crocodile snake penguin ball banana bike boat box bread bus cake carrot chocolate door egg flower fox frog grapes hand hat icecream juice kangaroo key lemon milk motorbike orange owl pear plane star sun teddy tomato tractor train truck umbrella van whale watermelon pineapple nest noodles rainbow tree house cloud crab yoyo violin watch balloon starfish pen pencil rubber ruler book bag desk chair board crayon paper computer window clock scissors glue bed sofa table lamp bath shower fridge cooker tv cupboard mirror toilet head chest'.split(' '));
+function meadowPic(id) {
+  const key = id === 'tropicalfish' ? 'fish' : id;
+  return MEADOW_OBJ.has(key) ? `<img class="meadow-obj" src="art/meadow/in/obj-${key}.webp" alt="">` : '';
+}
+const MEADOW_NUM = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+function meadowNumPic(id) {
+  return id in MEADOW_NUM ? `<span class="meadow-num">${MEADOW_NUM[id]}</span>` : '';
+}
+function meadowWrapPics(obj) {
+  for (const k of Object.keys(obj)) {
+    const orig = obj[k];
+    if (typeof orig !== 'function') continue;
+    obj[k] = function (...args) {
+      if (meadowOn()) {
+        if (k === 'car') {
+          const hex = (typeof args[0] === 'string' && args[0][0] === '#') ? args[0] : (obj === PIS ? '#1e6fe5' : '#ff6b5a');
+          return meadowCarHex(hex);
+        }
+        const painted = meadowPic(k);
+        if (painted) return painted;
+      }
+      return orig.apply(this, args);
+    };
+  }
+}
+const MEADOW_CAR_HEX = {
+  '#ff6b5a': 'red', '#e53935': 'red', '#ff595e': 'red',
+  '#ffc145': 'yellow', '#ffd23a': 'yellow', '#fdd835': 'yellow', '#fcc419': 'yellow',
+  '#5aa9e6': 'blue', '#1e6fe5': 'blue', '#4dabf7': 'blue',
+  '#4fc4a0': 'green', '#8ac926': 'green', '#43a047': 'green', '#20c997': 'green', '#69c043': 'green',
+  '#ff922b': 'orange', '#fb8c00': 'orange', '#ffa94d': 'orange',
+  '#9b87e8': 'purple', '#845ef7': 'purple', '#8e24aa': 'purple',
+  '#ff8fc7': 'pink', '#f783ac': 'pink', '#f15bb5': 'pink',
+  '#e6b089': 'peach'
+};
+function meadowCarHex(c) {
+  const col = MEADOW_CAR_HEX[String(c || '#ff6b5a').toLowerCase()] || 'red';
+  return `<img class="meadow-car" src="art/meadow/in/car-cut-${col}.webp" alt="">`;
+}
+function meadowCarPic(i) {
+  return `<img class="meadow-car" src="art/meadow/in/car-cut-${MEADOW_CARS[i % MEADOW_CARS.length]}.webp" alt="">`;
+}
+function meadowSongCar(i) {
+  const col = MEADOW_CARS[i % MEADOW_CARS.length];
+  return `<img class="meadow-car" src="art/meadow/in/car-cut-${col}.webp" alt="">`;
+}
+function meadowRoadCar(col) {
+  if (meadowOn() && MEADOW_ROAD_CARS.includes(col)) return `<img class="meadow-car" src="art/meadow/in/car-cut-${col}.webp" alt="">`;
+  return carSVG(hexOf(col));
+}
+function meadowTopCar() {
+  if (meadowOn()) return `<img class="meadow-car" src="art/meadow/in/car-top-red.webp" alt="">`;
+  return topCarSVG('#e53935');
+}
+function meadowFriendSVG(parts, maxN) {
+  const total = parts.reduce((s, p) => s + p.n, 0), U = 44, W = 76, H = maxN * U + 58;
+  const wood = ['#c4a574', '#b08960', '#d7b48a', '#a67c52', '#c9a36a'];
+  let y = H - 8, k = 0, s = `<svg class="friend meadow-blocks" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for (const p of parts) for (let i = 0; i < p.n; i++) {
+    y -= U;
+    const fill = wood[k % wood.length];
+    s += `<rect class="blk" data-i="${k}" data-c="${fill}" x="8" y="${y + 2}" width="60" height="${U - 4}" rx="6" fill="${fill}" stroke="#8a6840" stroke-width="2"/>`;
+    s += `<path d="M16 ${y + 11} H60" stroke="#f7f0e2" stroke-width="2" opacity=".5" pointer-events="none"/>`;
+    k++;
+  }
+  const fy = y + 2;
+  s += `<rect x="16" y="${fy - 38}" width="44" height="30" rx="8" fill="#f7f0e2" stroke="#c4b08a" stroke-width="2"/>
+    <text x="38" y="${fy - 16}" text-anchor="middle" font-size="20" font-weight="700" font-family="Fredoka,Arial,sans-serif" fill="#3d4a38">${total}</text></svg>`;
+  return s;
+}
+function blockPic(parts, maxN) { return meadowOn() ? meadowFriendSVG(parts, maxN) : friendSVG(parts, maxN); }
 function lightBlock(svgRoot, i, on) {
   const r = svgRoot && svgRoot.querySelector(`.blk[data-i="${i}"]`); if (!r) return;
   r.setAttribute('fill', on ? '#fff59d' : r.getAttribute('data-c'));
@@ -2011,6 +2761,8 @@ function goMenu(speak = true) {
 }
 function startMode(m) {
   if (m === 'mycols' && !(L && L.key === 'en')) return;
+  document.body.classList.remove('meadow');
+  document.body.classList.toggle('meadow-in', !!(L && L.key === 'en'));
   loadSounds(); scene++; leaveExtras(); stopSpeech(); mode = m; resizeFn = null; closePicker();
   $('#gameTtl').textContent = L.modes[m]; $('#gameTtl').classList.remove('task', 'long', 'vlong'); v10Col(MODE_COL[m] || 'cream');
   show('game');
@@ -2033,7 +2785,7 @@ function countRound(g) {
   const cols = shuffle(CAR_COLORS);
   const st = $('#stage');
   st.innerHTML = `<div class="q">${L.howMany}</div><div class="cars" style="--cw:${cw}">${
-    Array.from({ length: n }, (_, i) => `<button class="carbtn" data-i="${i}"><span class="badge"></span>${carSVG(cols[i % cols.length])}</button>`).join('')
+    Array.from({ length: n }, (_, i) => `<button class="carbtn" data-i="${i}"><span class="badge"></span>${meadowOn() ? meadowCarPic(i) : carSVG(cols[i % cols.length])}</button>`).join('')
   }</div><div class="choices">${choices.map((c, i) => `<button class="choice big" data-v="${c}" style="background:${['#ff922b','#20c997','#845ef7'][i]}">${c}</button>`).join('')}</div>`;
   st.querySelectorAll('.carbtn').forEach(b => tap(b, () => countCarTap(b)));
   st.querySelectorAll('.choice').forEach(b => tap(b, () => countChoice(b, g)));
@@ -2069,7 +2821,7 @@ function startBlocks(g) {
   BK.a = 0; BK.b = 0; BK.busy = false;
   const st = $('#stage');
   st.innerHTML = `<div class="bjoin"><div class="slot empty" id="sA"></div><div class="op">+</div><div class="slot empty" id="sB"></div><div class="op">=</div><div class="slot empty" id="sC"></div></div>
-    <div class="bshelf">${[1,2,3,4,5].map(k => `<button class="fbtn" data-k="${k}">${friendSVG([{ n: k, col: BCOL[k] }], 5)}</button>`).join('')}</div>`;
+    <div class="bshelf">${[1,2,3,4,5].map(k => `<button class="fbtn" data-k="${k}">${blockPic([{ n: k, col: BCOL[k] }], 5)}</button>`).join('')}</div>`;
   st.querySelectorAll('.fbtn').forEach(b => tap(b, () => blockTap(b, g)));
   ['sA', 'sB', 'sC'].forEach(id => tap($('#' + id), () => slotTap(id)));
   repeatFn = () => say(L.blocksHint);
@@ -2078,7 +2830,7 @@ function startBlocks(g) {
 function setSlot(id, parts) {
   const s = $('#' + id);
   if (!parts) { s.innerHTML = ''; s.classList.add('empty'); s.dataset.n = ''; return; }
-  s.classList.remove('empty'); s.innerHTML = friendSVG(parts, 10); s.dataset.n = parts.reduce((t, p) => t + p.n, 0); anim(s, 'popin');
+  s.classList.remove('empty'); s.innerHTML = blockPic(parts, 10); s.dataset.n = parts.reduce((t, p) => t + p.n, 0); anim(s, 'popin');
 }
 async function slotTap(id) {
   const s = $('#' + id); const n = +s.dataset.n; if (!n || BK.busy) return;
@@ -2146,7 +2898,7 @@ function startSong(g) {
 }
 function addSongCar(i) {
   const lane = $('#lane'); if (!lane) return;
-  const d = document.createElement('div'); d.className = 'scar'; d.innerHTML = carSVG(CAR_COLORS[i % CAR_COLORS.length]);
+  const d = document.createElement('div'); d.className = 'scar'; d.innerHTML = meadowOn() ? meadowSongCar(i) : carSVG(CAR_COLORS[i % CAR_COLORS.length]);
   tap(d, () => { SFX.honk(); });
   lane.appendChild(d);
 }
@@ -2314,7 +3066,7 @@ const PICS = [
     <circle cx="352" cy="206" r="7" fill="#fff3bf" stroke="#333" stroke-width="3"/>
     <circle cx="110" cy="232" r="26" fill="#333"/><circle cx="110" cy="232" r="10" fill="#ddd"/><circle cx="292" cy="232" r="26" fill="#333"/><circle cx="292" cy="232" r="10" fill="#ddd"/></svg>` },
   { id: 'friends', name: () => L.puzzle.friends, svg: () => `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${SKY}<rect y="240" width="400" height="60" fill="#69db7c"/>
-    ${nest(friendSVG([{ n: 1, col: BCOL[1] }], 4), 40, 30, 90, 260)}${nest(friendSVG([{ n: 2, col: BCOL[2] }], 4), 155, 30, 90, 260)}${nest(friendSVG([{ n: 4, col: BCOL[4] }], 4), 270, 30, 90, 260)}</svg>` },
+    ${nest(blockPic([{ n: 1, col: BCOL[1] }], 4), 40, 30, 90, 260)}${nest(blockPic([{ n: 2, col: BCOL[2] }], 4), 155, 30, 90, 260)}${nest(blockPic([{ n: 4, col: BCOL[4] }], 4), 270, 30, 90, 260)}</svg>` },
   { id: 'cat', name: () => L.words.cat.name, svg: () => `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#ffdeeb"/>
     ${[[40,40],[360,60],[50,250],[350,250]].map(([x, y]) => `<g><circle cx="${x}" cy="${y}" r="14" fill="#fff"/><circle cx="${x}" cy="${y}" r="7" fill="#ffd43b"/></g>`).join('')}
     <path d="M110 120 L120 30 L185 85Z" fill="#ff922b" stroke="#333" stroke-width="5" stroke-linejoin="round"/><path d="M290 120 L280 30 L215 85Z" fill="#ff922b" stroke="#333" stroke-width="5" stroke-linejoin="round"/>
@@ -2754,14 +3506,14 @@ function rhStop() { RH.tok++; RH.playing = false; stopSpeech(); if (RH.gain) { t
 function rhList(g) {
   rhStop(); RH.song = -1;
   const st = $('#stage');
-  st.innerHTML = `<div class="rhgrid">${L.rhymes.list.map((s, i) => `<button class="rhtile big" data-i="${i}"><span class="ri">${s.icon}</span><span class="rt">${s.title}</span></button>`).join('')}</div>`;
+  st.innerHTML = `<div class="rhgrid">${L.rhymes.list.map((s, i) => `<button class="rhtile big" data-i="${i}"><span class="ri">${meadowOn() ? vpic(s.icon) : s.icon}</span><span class="rt">${s.title}</span></button>`).join('')}</div>`;
   st.querySelectorAll('.rhtile').forEach(b => tap(b, () => { anim(b, 'bounce'); SFX.pop(); rhOpen(g, +b.dataset.i, true); }));
   repeatFn = () => say(L.rhymes.hello);
 }
 function rhOpen(g, i, autoplay) {
   rhStop(); RH.song = i; RH.line = 0; const s = L.rhymes.list[i];
   const st = $('#stage');
-  st.innerHTML = `<div class="rhtop"><button class="sub big" id="rhback">🎶</button><div class="rhttl">${s.icon} ${s.title}</div><button class="sub big" id="rhmode">${RH.tune ? '🎹' : '🗣️'}</button></div>
+  st.innerHTML = `<div class="rhtop"><button class="sub big" id="rhback">🎶</button><div class="rhttl">${meadowOn() ? vpic(s.icon) : s.icon} ${s.title}</div><button class="sub big" id="rhmode">${RH.tune ? '🎹' : '🗣️'}</button></div>
     <div class="rhpic" id="rhpic"></div><div class="rhlyr" id="rhlyr">${s.lines.map((l, k) => `<div class="rl" data-k="${k}">${l.t}</div>`).join('')}</div>
     <div class="rhctl"><button class="play2 big" id="rhplay">${ICON.play}</button><button class="sub big" id="rhnext">${ICON.right}</button></div>`;
   tap($('#rhback'), () => { SFX.pop(); rhList(g); });
@@ -2776,7 +3528,7 @@ function rhUi() { const b = $('#rhplay'); if (b) b.innerHTML = RH.playing ? ICON
 function rhShowLine() {
   const s = L.rhymes.list[RH.song], ln = s.lines[RH.line]; if (!ln) return;
   document.querySelectorAll('.rl').forEach(e => { const k = +e.dataset.k; e.classList.toggle('now', k === RH.line); e.style.display = Math.abs(k - RH.line) <= 1 ? '' : 'none'; });
-  const p = $('#rhpic'); if (p) { p.innerHTML = [...ln.pic].length ? Array.from(ln.pic.matchAll(/\p{Extended_Pictographic}\uFE0F?(\u200D\p{Extended_Pictographic}\uFE0F?)*/gu), (m, i) => `<span style="animation-delay:${i * 0.15}s">${m[0]}</span>`).join('') : ''; }
+  const p = $('#rhpic'); if (p) { p.innerHTML = [...ln.pic].length ? Array.from(ln.pic.matchAll(/\p{Extended_Pictographic}\uFE0F?(\u200D\p{Extended_Pictographic}\uFE0F?)*/gu), (m, i) => `<span style="animation-delay:${i * 0.15}s">${meadowOn() ? vpic(m[0]) : m[0]}</span>`).join('') : ''; }
 }
 async function rhPlay(g) {
   const c = ac(); RH.playing = true; rhUi(); const tok = ++RH.tok;
@@ -2802,6 +3554,7 @@ async function rhPlay(g) {
 const KID = { get name() { try { return (localStorage.getItem('kg_name') || '').trim(); } catch (e) { return ''; } },
   get age() { try { return +localStorage.getItem('kg_age') || 0; } catch (e) { return 0; } } };
 function bearSVG() {
+  if (typeof meadowOn === 'function' && meadowOn()) return `<img class="bear meadow-bear" src="art/meadow/in/obj-bear.webp" alt="">`;
   return `<svg class="bear" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
   <ellipse cx="85" cy="286" rx="24" ry="12" fill="#8d5a34"/><ellipse cx="155" cy="286" rx="24" ry="12" fill="#8d5a34"/>
   <ellipse cx="120" cy="228" rx="70" ry="64" fill="#b07a4f" stroke="#6b4226" stroke-width="4"/><ellipse cx="120" cy="240" rx="42" ry="38" fill="#ecc9a0"/>
@@ -2884,7 +3637,7 @@ function thRound(g) {
     prompt = sayP = L.think.odd;
   } else if (type === 'size') {
     const it = pick(thPool(cats[0])), big = Math.random() < 0.5;
-    opts = shuffle([1, 0.62, 0.34].map((sc, k) => ({ h: `<span style="font-size:${sc}em">${it.e}</span>`, ok: big ? k === 0 : k === 2 })));
+    opts = shuffle([1, 0.62, 0.34].map((sc, k) => ({ h: (typeof meadowOn === 'function' && meadowOn()) ? `<span class="thsz" style="--s:${sc}">${vpic(it.e)}</span>` : `<span style="font-size:${sc}em">${it.e}</span>`, ok: big ? k === 0 : k === 2 })));
     prompt = sayP = big ? L.think.big : L.think.small; yes = big ? L.think.bigYes : L.think.smallYes;
   } else {
     const s = 1 + rnd(6), a = s + 3;
@@ -2955,6 +3708,17 @@ function rhymeAnimal(fx) { const id = RHYME_FX[fx]; if (id && SND.buf[id]) playA
 /* ---------- animal topics: learn / who says that? / find / shadow puzzle ---------- */
 const AT = { topic: 'farm', sub: 'learn', tok: 0, busy: false, target: null, pieces: [] };
 const animalTopicStart = topic => g => { AT.topic = topic; AT.sub = 'learn'; AT.target = null; atRender(g); };
+const MEADOW_EMO = { '🐮':'cow','🐴':'horse','🐑':'sheep','🐷':'pig','🐔':'chicken','🐓':'rooster','🦆':'duck','🐐':'goat','🫏':'donkey','🐶':'dog','🍎':'apple','🐜':'ant','💪':'arm','🐙':'octopus','🪁':'kite','🚗':'car','🐟':'fish','🐠':'fish','🐻':'bear','🐱':'cat','🐰':'rabbit','🐦':'bird','🐹':'hamster','🐭':'mouse','🐢':'tortoise','🦁':'lion','🐯':'tiger','🐘':'elephant','🐵':'monkey','🐒':'monkey','🦒':'giraffe','🦓':'zebra','🦛':'hippo','🐊':'crocodile','🐍':'snake','🐧':'penguin','🖊️':'pen','✏️':'pencil','📏':'ruler','📕':'book','🎒':'bag','🪑':'chair','🖍️':'crayon','📄':'paper','💻':'computer','🪟':'window','🕒':'clock','✂️':'scissors','🛏️':'bed','🛋️':'sofa','🛁':'bath','🚿':'shower','📺':'tv','🪞':'mirror','🚽':'toilet','🚜':'tractor','🖐️':'hand','✋':'hand','⭐':'star','🚌':'bus','🚣':'boat','🙆':'head' };
+function meadowEmojiPic(e) {
+  if (!meadowOn() || !e || /^\s*</.test(e)) return '';
+  const raw = String(e).trim(), plain = raw.replace(/\uFE0F/g, '');
+  let id = MEADOW_EMO[raw] || MEADOW_EMO[plain];
+  if (!id && typeof EMO_ART !== 'undefined') id = EMO_ART[raw] || EMO_ART[plain];
+  if (!id) return '';
+  if (typeof PIC_ALIAS !== 'undefined' && PIC_ALIAS[id]) id = PIC_ALIAS[id];
+  if (id === 'robot') return `<img class="meadow-obj meadow-robot" src="art/meadow/in/robot-shiny.webp" alt="">`;
+  return meadowPic(id);
+}
 const emo = id => vpic(ANIMALS[id][0], 'emo');
 function atRender(g) {
   const tok = ++AT.tok; AT.busy = false; stopAnimalSound(); resizeFn = null;
@@ -2989,8 +3753,9 @@ async function atTap(g, tok, b) {
 function atShadow(g, tok, ids) {
   const area = $('#sha'), set = shuffle(ids).slice(0, 3);
   AT.pieces = set.map((id, i) => {
-    const sh = document.createElement('div'); sh.className = 'shadow'; sh.dataset.id = id; sh.innerHTML = ANIMALS[id][0]; area.appendChild(sh);
-    const el = document.createElement('div'); el.className = 'apiece'; el.dataset.id = id; el.innerHTML = ANIMALS[id][0]; area.appendChild(el);
+    const pic = meadowEmojiPic(ANIMALS[id][0]) || ANIMALS[id][0];
+    const sh = document.createElement('div'); sh.className = 'shadow'; sh.dataset.id = id; sh.innerHTML = pic; area.appendChild(sh);
+    const el = document.createElement('div'); el.className = 'apiece'; el.dataset.id = id; el.innerHTML = pic; area.appendChild(el);
     const p = { id, el, sh, locked: false };
     draggable(el, area, { onDown: () => { SFX.pop(); animalSpeak(id); }, onDrop: () => atShadowDrop(g, tok, p) });
     return p;
@@ -3209,14 +3974,14 @@ function clRender(g) {
   const bar = subBar([['learn', '👆'], ['find', '🔍'], ['bag', '🎒']], CL.sub, s => { CL.sub = s; clRender(g); });
   const st = $('#stage');
   if (CL.sub === 'learn') {
-    st.innerHTML = bar.html + `<div class="scene sc-school"><div class="angrid n17">${ids.map(id => `<button class="anb big wbtn" data-id="${id}">${pic(SCHOOL[id])}</button>`).join('')}</div></div>`; bar.bind(st);
+    st.innerHTML = bar.html + `<div class="scene sc-school"><div class="angrid n17">${ids.map(id => `<button class="anb big wbtn" data-id="${id}">${(meadowOn() && meadowPic(id)) || pic(SCHOOL[id])}</button>`).join('')}</div></div>`; bar.bind(st);
     st.querySelectorAll('.anb').forEach(b => tap(b, () => { anim(b, 'bounce'); SFX.pop(); stopSpeech(); say(cap(N[b.dataset.id]) + '!'); }));
     repeatFn = () => say(L.school.hello); say(L.school.hello); return;
   }
   if (CL.sub === 'find') return wordFind(g, tok, CL, SCHOOL, N, L.school.find, () => clRender(g));
-  st.innerHTML = bar.html + `<div class="q" id="clq"></div><div class="pzarea scene sc-school" id="bga"><div class="bag" id="bag">🎒</div></div>`; bar.bind(st);
+  st.innerHTML = bar.html + `<div class="q" id="clq"></div><div class="pzarea scene sc-school" id="bga"><div class="bag" id="bag">${(meadowOn() && meadowPic('bag')) || '🎒'}</div></div>`; bar.bind(st);
   const area = $('#bga'), set = shuffle(BAG_OK).slice(0, 4);
-  CL.pieces = set.map(id => { const el = document.createElement('div'); el.className = 'apiece wpiece'; el.dataset.id = id; el.innerHTML = pic(SCHOOL[id]); area.appendChild(el);
+  CL.pieces = set.map(id => { const el = document.createElement('div'); el.className = 'apiece wpiece'; el.dataset.id = id; el.innerHTML = (meadowOn() && meadowPic(id)) || pic(SCHOOL[id]); area.appendChild(el);
     const p = { id, el, done: false }; draggable(el, area, { onDown: () => { SFX.pop(); stopSpeech(); say(cap(N[id]) + '!'); }, onDrop: () => clDrop(g, tok, p) }); return p; });
   CL.queue = shuffle(set).slice(0, 3);
   clLayout(); resizeFn = () => { if (CL.sub === 'bag' && tok === CL.tok) clLayout(); };
@@ -3253,7 +4018,7 @@ async function wordFind(g, tok, S, PICS, N, findFn, again) {
   S.target = t; S.busy = false;
   const opts = shuffle([t, ...shuffle(ids.filter(x => x !== t)).slice(0, 3)]), p = findFn(N[t]);
   const st = $('#stage'); st.querySelectorAll('.q,.opts,.scene,.pzarea,.house').forEach(e => e.remove());
-  st.insertAdjacentHTML('beforeend', `<div class="q">${p}</div><div class="opts anopts">${opts.map(id => `<button class="card big wcard" data-id="${id}">${pic(PICS[id])}</button>`).join('')}</div>`);
+  st.insertAdjacentHTML('beforeend', `<div class="q">${p}</div><div class="opts anopts">${opts.map(id => `<button class="card big wcard" data-id="${id}">${(meadowOn() && meadowPic(id)) || pic(PICS[id])}</button>`).join('')}</div>`);
   st.querySelectorAll('.opts .card').forEach(b => tap(b, async () => {
     if (S.busy || tok !== S.tok) return;
     const id = b.dataset.id; stopSpeech();
@@ -3268,7 +4033,22 @@ async function wordFind(g, tok, S, PICS, N, findFn, again) {
 /* ---------- My house: tap rooms, go inside, find, put furniture in the right room ---------- */
 const HS = { sub: 'learn', room: null, tok: 0, busy: false, target: null };
 function startHouse(g) { HS.sub = 'learn'; HS.room = null; HS.target = null; hsRender(g); }
+function meadowHouseSVG(withThings = true, exclude = null) {
+  const R = Object.keys(ROOMS).filter(r => r !== 'garden');
+  const paper = { bedroom: '#f3e6cc', bathroom: '#e7efe4', living: '#efe2c8', hall: '#f7f0e2', kitchen: '#e8efd8' };
+  const img = (id, x, y, w, h) => `<image href="art/meadow/in/obj-${id}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+  return `<svg class="house" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+  <g class="room" data-room="garden"><rect x="0" y="200" width="146" height="360" fill="transparent"/><rect x="654" y="200" width="146" height="360" fill="transparent"/><rect x="0" y="500" width="800" height="60" fill="#9bb57a"/>
+    ${img('tree', 8, 392, 124, 148)}${img('tree', 668, 400, 120, 142)}${img('flower', 700, 500, 48, 52)}${img('flower', 48, 508, 44, 48)}</g>
+  <path d="M120 194 L400 40 L680 194Z" fill="#c4784a" stroke="#8a4b2a" stroke-width="4" stroke-linejoin="round" pointer-events="none"/>
+  <rect x="150" y="190" width="500" height="330" fill="#f7f0e2" stroke="#8a4b2a" stroke-width="4" pointer-events="none"/>
+  ${R.map(r => { const [x, y, w, h, , th] = ROOMS[r];
+    const icons = withThings ? th.filter(([t]) => t !== exclude && t !== 'window').slice(0, 3).map(([t], i) => img(t, x + 10 + i * (w - 20) / 3, y + h - 78, (w - 20) / 3, 70)).join('') : '';
+    return `<g class="room" data-room="${r}"><rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" fill="${paper[r] || '#f3e6cc'}" stroke="#c4b08a" stroke-width="2"/>${icons}</g>`; }).join('')}
+  <rect x="380" y="430" width="40" height="86" rx="4" fill="#8a5a2b" pointer-events="none"/><circle cx="410" cy="476" r="4" fill="#e6c36a" pointer-events="none"/></svg>`;
+}
 function houseSVG(withThings = true, exclude = null) {
+  if (typeof meadowOn === 'function' && meadowOn()) return meadowHouseSVG(withThings, exclude);
   const R = Object.keys(ROOMS).filter(r => r !== 'garden');
   return `<svg class="house" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
   <g class="room" data-room="garden"><rect x="0" y="200" width="146" height="360" fill="transparent"/><rect x="654" y="200" width="146" height="360" fill="transparent"/><rect x="0" y="500" width="800" height="60" fill="#69db7c"/>
@@ -3292,7 +4072,7 @@ function hsRender(g) {
     repeatFn = () => say(H.hello); say(H.hello); return;
   }
   const [, , , , col, th] = ROOMS[HS.room];
-  st.innerHTML = bar.html + `<div class="q">${cap(H.rooms[HS.room])}</div><div class="roomv" style="background:${col}"><button class="sub big rback" id="rback">🏠</button><div class="floor"></div>${th.map(([t, x, y], i) => `<button class="thing big" data-t="${t}" style="left:${x * 100}%;top:${y * 100}%">${pic(THINGS[t])}</button>`).join('')}</div>`; bar.bind(st);
+  st.innerHTML = bar.html + `<div class="q">${cap(H.rooms[HS.room])}</div><div class="roomv" style="background:${meadowOn() ? '#f3e6cc' : col}"><button class="sub big rback" id="rback">${(meadowOn() && meadowPic('house')) || '🏠'}</button><div class="floor"></div>${th.map(([t, x, y], i) => `<button class="thing big" data-t="${t}" style="left:${x * 100}%;top:${y * 100}%">${(meadowOn() && meadowPic(t)) || pic(THINGS[t])}</button>`).join('')}</div>`; bar.bind(st);
   tap($('#rback'), () => { SFX.pop(); HS.room = null; hsRender(g); });
   st.querySelectorAll('.thing').forEach(b => tap(b, () => { anim(b, 'bounce'); SFX.pop(); stopSpeech(); say(cap(H.things[b.dataset.t]) + '!'); }));
   repeatFn = () => say(H.inRoom(H.rooms[HS.room]));
@@ -3304,7 +4084,7 @@ function hsMove(g, tok) {
     if (tok !== HS.tok) return;
     if (!HS.queue.length) { cheer(); say(pick(L.praise)).then(ok => { if (ok && tok === HS.tok) setTimeout(() => tok === HS.tok && hsRender(g), 600); }); return; }
     const t = HS.queue[0]; HS.target = t;
-    const el = document.createElement('div'); el.className = 'apiece wpiece'; el.dataset.id = t; el.innerHTML = pic(THINGS[t]); area.appendChild(el);
+    const el = document.createElement('div'); el.className = 'apiece wpiece'; el.dataset.id = t; el.innerHTML = (meadowOn() && meadowPic(t)) || pic(THINGS[t]); area.appendChild(el);
     HS.piece = { t, el };
     draggable(el, area, { onDown: () => { SFX.pop(); stopSpeech(); say(cap(L.house.things[t]) + '!'); }, onDrop: () => hsDrop(g, tok) });
     const p = L.house.where(L.house.things[t]); $('#hsq').textContent = p; repeatFn = () => say(p); say(p);
@@ -3389,7 +4169,9 @@ setInterval(() => { if (document.hidden || !L) return; CWS.time.all += 5; if (CW
 
 /* ---------- pictures ---------- */
 function blobSVG(hex) {
-  return `<svg viewBox="0 0 100 100"><path d="M50 8 C68 6 74 20 86 26 C98 34 92 50 94 62 C96 80 78 92 60 90 C46 96 30 94 20 82 C8 72 4 56 10 42 C14 26 30 10 50 8Z" fill="${hex}" stroke="${hex === '#ffffff' ? '#adb5bd' : shade(hex, 0.7)}" stroke-width="4"/><ellipse cx="36" cy="32" rx="12" ry="7" fill="#fff" opacity=".45"/></svg>`;
+  if (typeof meadowOn === 'function' && meadowOn()) return `<span class="meadow-blob" style="background:${hex}"></span>`;
+  const edge = hex === '#ffffff' ? '#adb5bd' : shade(hex, 0.7);
+  return `<svg viewBox="0 0 100 100"><path d="M50 8 C68 6 74 20 86 26 C98 34 92 50 94 62 C96 80 78 92 60 90 C46 96 30 94 20 82 C8 72 4 56 10 42 C14 26 30 10 50 8Z" fill="${hex}" stroke="${edge}" stroke-width="4"/><ellipse cx="36" cy="32" rx="12" ry="7" fill="#fff" opacity=".45"/></svg>`;
 }
 function topCarSVG(hex) { // seen from above, facing right (for Word Road, so it can turn along the road)
   return `<svg viewBox="0 0 124 80" xmlns="http://www.w3.org/2000/svg">
@@ -3401,8 +4183,18 @@ function topCarSVG(hex) { // seen from above, facing right (for Word Road, so it
   <circle cx="84" cy="32" r="4.5" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="84" cy="48" r="4.5" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="85.5" cy="32" r="2.3" fill="#222"/><circle cx="85.5" cy="48" r="2.3" fill="#222"/>
   <ellipse cx="114" cy="22" rx="3" ry="5" fill="#ffe066" stroke="#333" stroke-width="1.2"/><ellipse cx="114" cy="58" rx="3" ry="5" fill="#ffe066" stroke="#333" stroke-width="1.2"/></svg>`;
 }
-function numPicHTML(n) { return `<span class="dg" style="background:${BCOL[((n - 1) % 10) + 1]}">${n}</span>`; }
-function cwCarSVG(hex) { return carSVG(hex).replace('<path ', '<path class="cwbody" '); }
+function numPicHTML(n) {
+  if (typeof meadowOn === 'function' && meadowOn()) return `<span class="meadow-num">${n}</span>`;
+  return `<span class="dg" style="background:${BCOL[((n - 1) % 10) + 1]}">${n}</span>`;
+}
+function cwCarSVG(hex) {
+  if (typeof meadowOn === 'function' && meadowOn()) {
+    const col = MEADOW_CAR_HEX[String(hex || '').toLowerCase()];
+    if (col) return `<img class="meadow-car meadow-paintcar" src="art/meadow/in/car-cut-${col}.webp" alt="">`;
+    return `<img class="meadow-car meadow-paintcar" src="art/meadow/in/car-cut-peach.webp" alt="" style="filter:grayscale(1) brightness(1.18)">`;
+  }
+  return carSVG(hex).replace('<path ', '<path class="cwbody" ');
+}
 function potSVG(hex) {
   return `<svg viewBox="0 0 100 100"><path d="M18 34 L82 34 L76 90 Q75 94 70 94 L30 94 Q25 94 24 90Z" fill="#dee2e6" stroke="#495057" stroke-width="4"/>
   <path d="M16 30 Q50 14 84 30 L84 38 Q50 30 16 38Z" fill="${hex}" stroke="${hex === '#ffffff' ? '#adb5bd' : shade(hex, 0.7)}" stroke-width="3"/>
@@ -3417,7 +4209,7 @@ function cwItem(cat, id) {
   else pic = vpic(CW_PIC[id], 'e1');
   return Object.assign({ key: cat + ':' + id, cat, id, pic }, W);
 }
-function cwPhraseCar(c) { return Object.assign({ key: 'phr:car-' + c, cat: 'phrases', id: 'car-' + c, col: c, pic: carSVG(hexOf(c)) }, L.cw.colourCar(c)); }
+function cwPhraseCar(c) { return Object.assign({ key: 'phr:car-' + c, cat: 'phrases', id: 'car-' + c, col: c, pic: meadowRoadCar(c) }, L.cw.colourCar(c)); }
 function cwPhraseCount(n, id) { return Object.assign({ key: 'phr:' + n + '-' + id, cat: 'phrases', id: n + '-' + id, n, noun: id, pic: `<span class="en n${n}">${Array.from({ length: n }, () => vpic(CW_PIC[id])).join('')}</span>` }, L.cw.countOf(n, id)); }
 function cwPool(spec) { const out = []; for (const c in spec.cats) { const lim = spec.cats[c]; (lim ? CWV[c].slice(0, lim) : CWV[c]).forEach(([id]) => out.push([c, id])); } return out; }
 function cwWeight(key) { const w = CWS.words[key]; if (!w || !w.h) return 2.5; return 1 + 3 * (1 - w.c / w.h); }
@@ -3547,7 +4339,7 @@ function roadItem(g, first) {
   const q = cwQuestion(R); RD.opts = q.opts; RD.t = q.t; R.tries = 0; R.busy = false; R.cur = q.t;
   const st = $('#stage');
   st.innerHTML = cwDots(R) + `<div class="cwarea rd" id="rdarea"><svg class="rds" id="rds"></svg>
-    ${RD.opts.map((o, i) => cwCardHTML(o, i, 100)).join('')}<div class="cwcar" id="rdcar">${topCarSVG('#e53935')}</div></div>`;
+    ${RD.opts.map((o, i) => cwCardHTML(o, i, 100)).join('')}<div class="cwcar" id="rdcar">${meadowTopCar()}</div></div>`;
   roadLayout();
   const A = $('#rdarea'), car = $('#rdcar');
   A.querySelectorAll('.cwcard').forEach(b => tap(b, () => roadPick(g, +b.dataset.i)));
@@ -3576,7 +4368,8 @@ function roadLayout() {
     const ex = land ? dx - S / 2 - cw * 0.55 : dx, ey = land ? dy : dy + S / 2 + cw * 0.55;
     const d = land ? `M${sx} ${sy} C${sx + (ex - sx) * 0.55} ${sy} ${sx + (ex - sx) * 0.45} ${ey} ${ex} ${ey} L${dx} ${dy}`
                    : `M${sx} ${sy} C${sx} ${sy + (ey - sy) * 0.55} ${ex} ${sy + (ey - sy) * 0.45} ${ex} ${ey} L${dx} ${dy}`;
-    paths += `<path d="${d}" fill="none" stroke="#495057" stroke-width="${rw + 10}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6c757d" stroke-width="${rw}" stroke-linecap="round"/>`;
+    const edge = meadowOn() ? '#8a6840' : '#495057', fill = meadowOn() ? '#c4b08a' : '#6c757d';
+    paths += `<path d="${d}" fill="none" stroke="${edge}" stroke-width="${rw + 10}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${rw}" stroke-linecap="round"/>`;
     dest.push({ x: dx, y: dy, ex, ey, d });
   });
   paths += RD.opts.map((o, i) => `<path id="rdp${i}" d="${dest[i].d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 12" stroke-linecap="round" opacity=".85"/>`).join('');
@@ -3632,7 +4425,7 @@ function startRace(g) {
   RC.cars = shuffle(CW_NAMED.slice(0, 6)).slice(0, n); RC.prog = RC.cars.map(() => 0); RC.at = RC.cars.map(() => 0);
   const st = $('#stage');
   st.innerHTML = cwDots(R) + `<div class="cwarea rc" id="rcarea">${RC.cars.map((c, i) => `<div class="rlane" data-i="${i}"><span class="rtag" style="background:${hexOf(c)}"></span>
-    <div class="rcg" id="rcg${i}"><button class="cwcard" data-i="${i}" style="--s:90px;width:90px;height:90px"><span class="ci"></span></button><div class="rcv">${carSVG(hexOf(c))}</div></div></div>`).join('')}</div>`;
+    <div class="rcg" id="rcg${i}"><button class="cwcard" data-i="${i}" style="--s:90px;width:90px;height:90px"><span class="ci"></span></button><div class="rcv">${meadowRoadCar(c)}</div></div></div>`).join('')}</div>`;
   st.querySelectorAll('.rlane').forEach(l => tap(l, () => racePick(g, +l.dataset.i)));
   raceLayout(); resizeFn = () => { if (mode === 'race') raceLayout(); };
   say(L.cw.race.hello); SFX.vroom();
@@ -3695,7 +4488,7 @@ function washItem(g, first) {
   WS.col = pick(CW_NAMED); WS.done = false; R.tries = 0; R.busy = false;
   WS.colQ = R.lv >= 4 && R.step % 2 === 1; // every other car: "What colour is the car?"
   const st = $('#stage');
-  st.innerHTML = cwDots(R) + `<div class="cwarea ws" id="wsarea"><div class="wsbox" id="wsbox"><div class="wscv">${carSVG(hexOf(WS.col))}</div><div class="wsbadge"><span class="ci">${WS.t.pic}</span></div></div>
+  st.innerHTML = cwDots(R) + `<div class="cwarea ws" id="wsarea"><div class="wsbox" id="wsbox"><div class="wscv">${meadowRoadCar(WS.col)}</div><div class="wsbadge"><span class="ci">${WS.t.pic}</span></div></div>
     <div class="sponge" id="sponge">🧽</div><div class="wsopts" id="wsopts"></div></div>`;
   washLayout(true);
   const A = $('#wsarea');
@@ -3816,11 +4609,11 @@ function parkItem(g) {
   PK.cols = cols; PK.rows = Math.ceil(bays / cols);
   const st = $('#stage');
   st.innerHTML = cwDots(R) + `<div class="cwarea pkz" id="pkarea"><div class="pkg" style="grid-template-columns:repeat(${cols},1fr)">${PK.nums.map((n, i) =>
-    `<button class="gar${PK.kind === 'count' && i >= PK.need ? ' cone' : ''}" data-i="${i}"><span class="gnum">${PK.kind === 'num' ? n : ''}</span><span class="gin"><span class="gcar">${carSVG(hexOf(PK.col))}</span></span><span class="gdoor"></span>${PK.kind === 'count' && i >= PK.need ? '<span class="gcone">🚧</span>' : ''}</button>`).join('')}</div>
-    <div class="cwcar" id="pkcar">${carSVG(hexOf(PK.col))}</div>${PK.kind === 'count' ? `<div class="pkcount" id="pkcount">0</div><div class="pksign">${PK.need}</div>` : '<div class="pksign">P</div>'}</div>`;
+    `<button class="gar${PK.kind === 'count' && i >= PK.need ? ' cone' : ''}" data-i="${i}"><span class="gnum">${PK.kind === 'num' ? n : ''}</span><span class="gin"><span class="gcar">${meadowRoadCar(PK.col)}</span></span><span class="gdoor"></span>${PK.kind === 'count' && i >= PK.need ? '<span class="gcone">🚧</span>' : ''}</button>`).join('')}</div>
+    <div class="cwcar" id="pkcar">${meadowRoadCar(PK.col)}</div>${PK.kind === 'count' ? `<div class="pkcount" id="pkcount">0</div><div class="pksign">${PK.need}</div>` : '<div class="pksign">P</div>'}</div>`;
   parkLayout();
   st.querySelectorAll('.gar').forEach(b => tap(b, () => parkPick(g, +b.dataset.i)));
-  tap($('#pkcar'), () => { if (PK.kind === 'count') parkCount(g); else { SFX.honk(); anim($('#pkcar svg'), 'cwbnc'); } });
+  tap($('#pkcar'), () => { if (PK.kind === 'count') parkCount(g); else { SFX.honk(); anim($('#pkcar svg') || $('#pkcar img'), 'cwbnc'); } });
   resizeFn = () => { if (mode === 'park') parkLayout(); };
   repeatFn = () => say(PK.ask); say(PK.ask); SFX.beepback();
   cwIdle(g, () => parkNudge(g));
@@ -3890,7 +4683,7 @@ function paintItem(g) {
   st.innerHTML = cwDots(R) + `<div class="cwarea pt" id="ptarea"><div class="cwcar" id="ptcar">${cwCarSVG('#f1f3f5')}</div><div class="pots">${PS.pots.map((c, i) => `<button class="pot" data-i="${i}">${potSVG(hexOf(c))}</button>`).join('')}</div></div>`;
   paintLayout();
   st.querySelectorAll('.pot').forEach(b => tap(b, () => paintPick(g, +b.dataset.i)));
-  tap($('#ptcar'), () => { SFX.honk(); anim($('#ptcar svg'), 'cwbnc'); });
+  tap($('#ptcar'), () => { SFX.honk(); anim($('#ptcar svg, #ptcar img'), 'cwbnc'); });
   resizeFn = () => { if (mode === 'paint') paintLayout(); };
   const G = PS.geo, car = $('#ptcar');
   try { car.animate([{ transform: `translate(${-G.cw}px,${G.y - G.ch / 2}px)` }, { transform: car.style.transform }], { duration: 800, easing: 'ease-out' }); } catch (e) {}
@@ -3918,6 +4711,11 @@ async function paintPick(g, i) {
     try { const a = d.animate([{ transform: `translate(${x0}px,${y0}px) scale(.6)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 60}px) scale(1.3)`, offset: 0.5 }, { transform: `translate(${x1}px,${y1}px) scale(.4)`, opacity: 0.3 }], { duration: 500 + k * 25, easing: 'ease-in' }); a.onfinish = () => d.remove(); } catch (e) { d.remove(); } }
   await sleep(450); if (g !== scene) return;
   const body = document.querySelector('#ptcar .cwbody'); if (body) body.style.fill = hex;
+  const paintImg = document.querySelector('#ptcar img.meadow-paintcar');
+  if (paintImg) {
+    const col = MEADOW_CAR_HEX[String(hex).toLowerCase()] || (MEADOW_ROAD_CARS.includes(c) ? c : null);
+    if (col) { paintImg.src = `art/meadow/in/car-cut-${col}.webp`; paintImg.style.filter = ''; }
+  }
   if (c !== PS.t) { cwBad(R, it, cwItem('colours', c)); R.busy = false; if (R.tries >= 2) cwHint(document.querySelector(`.pot[data-i="${PS.pots.indexOf(PS.t)}"]`)); cwIdle(g, () => paintNudge(g));
     SFX.boop(); stopSpeech(); say(L.cw.paint.that(c) + ' ' + PS.ask); return; }
   cwGood(R, it); cheer(); const r = $('#ptcar').getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height / 2, 14); stopSpeech();
@@ -3997,7 +4795,7 @@ const PI_SHAPES = {
   diamond: 'M50 4 Q53 4 55 7 L88 46 Q91 50 88 54 L55 93 Q53 96 50 96 Q47 96 45 93 L12 54 Q9 50 12 46 L45 7 Q47 4 50 4Z'
 };
 const PI_SHAPE_COL = { circle: '#ff595e', square: '#1982c4', triangle: '#8ac926', star: '#ffca3a', heart: '#f15bb5', rectangle: '#ff924c', oval: '#4cc9f0', diamond: '#9b5de5' };
-function piShapeSVG(k, col) { return pSvg(`<path d="${PI_SHAPES[k]}" fill="${col}" ${pS(5)}/>` + (k === 'circle' || k === 'oval' ? pGL(34, 36, 8, 5, -30) : pGL(30, k === 'triangle' ? 62 : 34, 6, 4, -30))); }
+function piShapeSVG(k, col) { const edge = (typeof meadowOn === 'function' && meadowOn()) ? 'stroke="#8a6840" stroke-width="2.2" stroke-linejoin="round"' : pS(5); return pSvg(`<path d="${PI_SHAPES[k]}" fill="${col}" ${edge}/>` + (k === 'circle' || k === 'oval' ? pGL(34, 36, 8, 5, -30) : pGL(30, k === 'triangle' ? 62 : 34, 6, 4, -30))); }
 
 // ---------- food (Shopping) ----------
 const PIF = {
@@ -4019,6 +4817,10 @@ const PIF = {
 
 // ---------- scene objects (Picture Puzzle) ----------
 function pFishSVG(c = '#ff924c', c2 = '#ffca3a') {
+  if (typeof meadowOn === 'function' && meadowOn()) {
+    const hue = { '#ff924c': 0, '#f15bb5': 280, '#4dabf7': 175, '#8ac926': 70, '#9b5de5': 250, '#ff595e': 340 }[c] || 0;
+    return `<img class="meadow-obj meadow-fish" src="art/meadow/in/obj-fish.webp" alt="" style="filter:hue-rotate(${hue}deg) saturate(1.05)">`;
+  }
   return pSvg(`<path d="M74 50 L94 32 Q90 50 94 68Z" fill="${c2}" ${pS()}/><path d="M10 50 Q30 20 62 30 Q80 38 80 50 Q80 62 62 70 Q30 80 10 50Z" fill="${c}" ${pS()}/><path d="M44 30 Q52 18 62 24 L60 32Z" fill="${c2}" ${pS(3)}/><path d="M50 40 Q56 50 50 60 M60 38 Q66 50 60 62" fill="none" stroke="${c2}" stroke-width="4" stroke-linecap="round"/>${pEYE(26, 46, 5)}<path d="M14 56 Q18 58 22 56" fill="none" ${pS(3)}/>`);
 }
 const PIS = {
@@ -4068,7 +4870,12 @@ const PIFACE = {
   snake: () => `<path d="M10 92 Q10 74 30 74 L70 74 Q88 74 88 86 Q88 96 70 96 L28 96" fill="#69c043" ${pS()}/><path d="M28 96 Q14 96 10 92" fill="none" ${pS()}/><path d="M34 78 Q30 50 48 40" fill="none" stroke="${pO}" stroke-width="20" stroke-linecap="round"/><path d="M34 78 Q30 50 48 40" fill="none" stroke="#69c043" stroke-width="13" stroke-linecap="round"/><ellipse cx="54" cy="34" rx="26" ry="20" fill="#69c043" ${pS()}/>${pEYE(46, 28, 4.5)}${pEYE(62, 28, 4.5)}<path d="M76 40 L90 42 M84 41 L92 36 M84 41 L92 46" stroke="#e53935" stroke-width="3" stroke-linecap="round"/>${pSMILE(60, 42, 8, 3)}<circle cx="40" cy="84" r="3" fill="#2f9e44"/><circle cx="60" cy="84" r="3" fill="#2f9e44"/>`,
   horse: () => `<path d="M30 18 L28 2 L40 12Z M70 18 L72 2 L60 12Z" fill="#c2803f" ${pS()}/><path d="M40 10 Q50 0 60 10 Q56 22 50 26 Q44 22 40 10Z" fill="#6b3e1f" ${pS(3)}/><path d="M26 30 Q26 12 50 12 Q74 12 74 30 L72 70 Q72 94 50 94 Q28 94 28 70Z" fill="#c2803f" ${pS()}/><ellipse cx="50" cy="78" rx="20" ry="14" fill="#e3b07a" ${pS(3.5)}/><ellipse cx="43" cy="78" rx="2.5" ry="3.5" fill="${pO}"/><ellipse cx="57" cy="78" rx="2.5" ry="3.5" fill="${pO}"/>${pEYE(38, 42, 5)}${pEYE(62, 42, 5)}`
 };
-const piFaceSVG = id => pSvg(PIFACE[id]());
+const piFaceSVG = id => {
+  if (typeof meadowOn === 'function' && meadowOn()) { const painted = meadowPic(id); if (painted) return painted; }
+  return pSvg(PIFACE[id]());
+};
+meadowWrapPics(PIF);
+meadowWrapPics(PIS);
 
 // ---------- clothes (Dress Up): drawn in the character's own 200 x 400 space ----------
 const PICL = {
@@ -4761,7 +5568,7 @@ function fbAddBowl() {
   const f = { el, bx: cx, by: cy }; FB.inbowl.push(f); $('#piarea').appendChild(el); fbPlaceBowlFish(f); return f;
 }
 function fbPlaceBowlFish(f) { const G = FB.geo; if (!G) return; const S = 66 * G.bs; f.el.style.width = f.el.style.height = S + 'px'; f.el.style.transform = `translate3d(${G.bx + f.bx * G.bs - S / 2}px,${G.by + f.by * G.bs - S / 2}px,0)`; }
-function fbBlocks(n) { const el = $('#fbnb'); el.innerHTML = n ? friendSVG([{ n, col: BCOL[((n - 1) % 10) + 1] }], Math.max(4, FB.need, n)) : ''; if (n) anim(el.firstElementChild, 'cwbnc'); }
+function fbBlocks(n) { const el = $('#fbnb'); el.innerHTML = n ? blockPic([{ n, col: BCOL[((n - 1) % 10) + 1] }], Math.max(4, FB.need, n)) : ''; if (n) anim(el.firstElementChild, 'cwbnc'); }
 function fbLayout(fresh) {
   const A = $('#piarea'); if (!A) return; const g = scene, S = piSplitN(A, 0.33, 140, 340, FB.kind === 'how' ? FB.opts.length : 2), m = 8;
   Object.assign($('#fbtray').style, { left: S.tray.x + m + 'px', top: S.tray.y + m + 'px', width: S.tray.w - 2 * m + 'px', height: S.tray.h - 2 * m + 'px' });
@@ -4834,7 +5641,7 @@ const CH_KEY = pSvg(`<circle cx="30" cy="30" r="20" fill="#ffd43b" stroke="${pO}
 function startChest(g) {
   const R = cwBegin('chest', g); CH.spec = CH_LV[Math.min(R.lv, CH_LV.length - 1)]; CH.used = new Set();
   const A = piArea('chest'); A.innerHTML = '';
-  CH.key = piPiece(A, CH_KEY, 100); CH.key.style.zIndex = 8;
+  CH.key = piPiece(A, (meadowOn() && meadowPic('key')) || CH_KEY, 100); CH.key.style.zIndex = 8;
   piDrag(CH.key, A, { tap: () => { anim(CH.key.firstElementChild, 'cwbnc'); SFX.click(); stopSpeech(); say(CH.ask); }, drop: (el, pt) => chKeyDrop(g, pt) });
   resizeFn = () => { if (mode === 'chest') chLayout(); };
   say(L.pi.chest.hello); chItem(g);
@@ -4848,7 +5655,9 @@ function chItem(g) {
   CH.chests.forEach(c => c.el.remove());
   const A = $('#piarea');
   CH.chests = shuffle(opts).map(l => { const w = pick(l.words), el = document.createElement('div'); el.className = 'pichest'; el.dataset.ch = l.ch;
-    el.innerHTML = `<div class="tr"><span>${w[1]}</span></div><div class="cb">${chBody(spec.lower ? l.ch.toLowerCase() : l.show)}</div><div class="cl">${CH_LID}</div>`; A.appendChild(el); anim(el, 'pipop'); return { l, w, el }; });
+    el.innerHTML = meadowOn()
+      ? `<div class="tr"><span>${(meadowEmojiPic(w[1]) || w[1])}</span></div><img class="meadow-chest" src="art/meadow/in/obj-chest.webp" alt=""><span class="meadow-chlbl">${spec.lower ? l.ch.toLowerCase() : l.show}</span>`
+      : `<div class="tr"><span>${w[1]}</span></div><div class="cb">${chBody(spec.lower ? l.ch.toLowerCase() : l.show)}</div><div class="cl">${CH_LID}</div>`; A.appendChild(el); anim(el, 'pipop'); return { l, w, el }; });
   CH.chests.forEach((c, i) => tap(c.el, () => chPick(g, i)));
   CH.t = { l: t, tries: 0 }; R.tries = 0; R.busy = false; chLayout();
   CH.ask = L.abc.findSay(t); repeatFn = Object.assign(() => say(CH.ask), { show: L.abc.findShow(t) }); say(CH.ask); cwIdle(g, () => chNudge(g));
@@ -5277,6 +6086,14 @@ const VART = {
 };
 // every picture the games can ask for, by word id (v9 art first, then v10 art)
 const PICK = id => {
+  if (typeof meadowOn === 'function' && meadowOn()) {
+    const key = (typeof PIC_ALIAS !== 'undefined' && PIC_ALIAS[id]) || id;
+    if (key === 'robot' || id === 'robot') return `<img class="meadow-obj meadow-robot" src="art/meadow/in/robot-shiny.webp" alt="">`;
+    const num = meadowNumPic(key) || meadowNumPic(id);
+    if (num) return num;
+    const painted = meadowPic(key) || meadowPic(id);
+    if (painted) return painted;
+  }
   if (VART[id]) return VART[id]();
   if (PIF[id]) return PIF[id](); if (PIFACE[id]) return piFaceSVG(id);
   if (PIS[id] && id !== 'car') return PIS[id](); if (PICL[id]) return piClothSVG(id, { hat: '#ff6b5a', tshirt: '#4fc4a0', trousers: '#5aa9e6', shoes: '#ff6b5a', socks: '#ff8fc7', jacket: '#ffa94d', glasses: '#9b87e8' }[id] || '#5aa9e6');
@@ -5297,7 +6114,7 @@ const emoKey = e => String(e).trim();
 function emoArt(e) { const k = EMO_ART[emoKey(e)] || EMO_ART[emoKey(e).replace(/\uFE0F/g, '')]; return k ? picOf(k) : null; }
 // one picture in the v10 style: flat art, or (if no art yet) the emoji on a soft pastel circle so everything reads as one set
 const EMO_LEFT = new Set();
-function vpic(e, cls = '') { if (!e) return ''; if (/^\s*</.test(e)) return e; const a = emoArt(e); if (a) return a.replace('<svg', `<svg class="art ${cls}"`); EMO_LEFT.add(emoKey(e)); return `<span class="emoc ${cls}"><span class="emo">${e}</span></span>`; }
+function vpic(e, cls = '') { if (!e) return ''; if (/^\s*</.test(e)) return e; const painted = meadowEmojiPic(e); if (painted) return painted; const a = emoArt(e); if (a) return a.replace('<svg', `<svg class="art ${cls}"`); EMO_LEFT.add(emoKey(e)); return `<span class="emoc ${cls}"><span class="emo">${e}</span></span>`; }
 
 /* ================= v10: calm home + section screens (English), one design system for every language ================= */
 // English-only words for the new home (the Russian and Cantonese packs never get .v10)
@@ -5340,11 +6157,17 @@ function v10Card(cls, art, label, col, extra = '') {
 }
 // ---------- English home ----------
 function v10Hub(speak) {
-  const t = $('#tiles'); t.innerHTML = ''; t.className = 'tiles v10hub'; $('#menuTtl').textContent = ''; v10Col('hub');
+  const t = $('#tiles'); t.innerHTML = ''; t.className = 'tiles v10hub'; v10Col('hub');
+  document.body.classList.add('meadow');
+  document.body.classList.remove('meadow-in');
+  $('#menuTtl').textContent = 'Beep Beep English';
+  const rabbit = document.createElement('img');
+  rabbit.className = 'meadow-rabbit'; rabbit.src = 'art/meadow/rabbit.webp'; rabbit.alt = ''; rabbit.setAttribute('aria-hidden', 'true');
+  t.appendChild(rabbit);
   for (const [id, col, games] of V10_HUB) {
     const b = document.createElement('button'); b.className = 'tile big v10c hubc'; b.dataset.hub = id;
     const st = id === 'cars' ? v10Stars(CW_GAMES.filter(m => EN.carWorld.modes.includes(m))) : games ? v10Stars(games) : 0;
-    b.innerHTML = v10Card('', HUB_ART[id](), L.v10.secs[id], col, v10Badge(st));
+    b.innerHTML = `<span class="v10art"><img src="art/meadow/${id}.webp" alt=""></span><span class="lbl">${L.v10.secs[id]}</span>${v10Badge(st)}`;
     tap(b, () => v10HubTap(id, b));
     t.appendChild(b);
   }
@@ -5422,6 +6245,16 @@ const CAFE_ART = {
 };
 // the robot friend: a mint robot with a screen face, round ears and one antenna (viewBox 120 x 120)
 function robotSVG(o = {}) {
+  if (typeof meadowOn === 'function' && meadowOn()) {
+    let id = 'robot-shiny';
+    if (o.notes) id = 'robot-dance';
+    else if (o.fast) id = 'robot-fast';
+    else if (o.heart || o.give) id = 'robot-kind';
+    else if (o.on && o.big) id = 'robot-cake';
+    else if (o.tray) id = 'robot-tray';
+    else if (o.up) id = 'robot-arms';
+    return `<img class="meadow-obj meadow-robot" src="art/meadow/in/${id}.webp" alt="">`;
+  }
   const c = o.col || '#7ccfc2', e = '#7fe3ff';
   const arm = (d, hx, hy) => `<path d="${d}" fill="none" stroke="${pO}" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="7" fill="#ffc145" ${pS(3)}/>`;
   const armL = o.up ? arm('M38 70 Q24 60 19 46', 18, 42) : arm('M38 70 Q26 78 25 90', 24, 94);
@@ -5455,6 +6288,8 @@ const WICON = {
   thirsty: () => CAFE_ART.water(), hungry: () => CAFE_ART.sandwich(), sleepy: () => pSvg(`<path d="M20 30 H44 L20 60 H44 M56 50 H76 L56 76 H76" fill="none" ${pS(6)}/>`)
 };
 function personSVG(who) { return ({ Mia: VART.girl, Ben: VART.boy, Grandpa: VART.grandpa, Mum: VART.mum, me: VART.kid })[who](); }
+meadowWrapPics(CAFE_ART);
+meadowWrapPics(VART);
 
 /* ================= v11/v12: the English shop game: Choose a shop (Food / Toys / School / Clothes); menu or shelf, role-play, orders paid with coins, receipt ================= */
 const NW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
@@ -5513,6 +6348,10 @@ function scChoose(g) {
   const C = L.cafe; SCF.shop = null; v10Col('cream'); resizeFn = null;
   $('#stage').innerHTML = `<div class="v12choose">${SHOP_ORDER.map(s => `<button class="v12shop big c-${SHOPS[s].col}" data-s="${s}"><span class="v12front">${shopFront(s)}</span><span class="lbl">${SHOPS[s].name}</span></button>`).join('')}</div>`;
   document.querySelectorAll('.v12shop').forEach(b => tap(b, () => { if (g !== scene) return; anim(b, 'v10press'); SFX.pop(); scOpen(b.dataset.s); }));
+  if (meadowOn()) document.querySelectorAll('.v12shop').forEach(b => {
+    const front = b.querySelector('.v12front');
+    if (front) front.innerHTML = `<img class="meadow-pic" src="art/meadow/in/shop-${b.dataset.s}.webp" alt="">`;
+  });
   repeatFn = Object.assign(() => say(C.choose), { show: C.choose });
   say(C.choose);
 }
@@ -5788,7 +6627,12 @@ function shopFront(s) {
 
 /* ================= v11: Robot Friend (English only): "My Amazing Robot Friend" sentence builders ================= */
 EN.modes.robot = 'Robot Friend';
-const kidWith = (svg, coin) => pSvg(`${pNest(VART.kid(), 0, 6, 70, 70)}${coin ? pNest(coinSVG(10), 54, 46, 46, 46) : pNest(svg, 56, 50, 42, 42)}`);
+const kidWith = (svg, coin) => {
+  if (typeof meadowOn === 'function' && meadowOn()) {
+    return `<div class="meadow-kidwith"><img class="meadow-face" src="art/meadow/in/kid-boy-face.webp" alt="">${coin ? coinSVG(10) : svg}</div>`;
+  }
+  return pSvg(`${pNest(VART.kid(), 0, 6, 70, 70)}${coin ? pNest(coinSVG(10), 54, 46, 46, 46) : pNest(svg, 56, 50, 42, 42)}`);
+};
 const cakeBig = () => pSvg(`${pNest(PIF.cake(), 4, 4, 92, 92)}`);
 const cookieSmall = () => pSvg(`${pNest(PIF.cake(), 2, 26, 60, 60)}${pNest(CAFE_ART.cookie(), 66, 62, 28, 28)}`);
 const RB_SETS = {
@@ -6222,7 +7066,7 @@ const DRS = { girl: false, part: 'free', wear: [], step: 0, miss: 0, wx: Math.ra
 function startWardrobe(g) { drWho(g); }
 function drWho(g) {
   const D = L.dr; v10Col('lav'); resizeFn = null;
-  $('#stage').innerHTML = `<div class="fbpick drwho">${[0, 1].map(gl => `<button class="fbcard big" data-g="${gl}"><span class="fbart">${kidSVG({ girl: gl, base: 'vest', wear: gl ? ['dress', 'shoes'] : ['tshirt', 'shorts', 'shoes'] })}</span><span class="lbl">${gl ? 'Girl' : 'Boy'}</span></button>`).join('')}</div>`;
+  $('#stage').innerHTML = `<div class="fbpick drwho">${[0, 1].map(gl => `<button class="fbcard big" data-g="${gl}"><span class="fbart">${meadowOn() ? `<img class="meadow-kid" src="art/meadow/in/kid-${gl ? 'girl' : 'boy'}.webp" alt="">` : kidSVG({ girl: gl, base: 'vest', wear: gl ? ['dress', 'shoes'] : ['tshirt', 'shorts', 'shoes'] })}</span><span class="lbl">${gl ? 'Girl' : 'Boy'}</span></button>`).join('')}</div>`;
   document.querySelectorAll('.drwho .fbcard').forEach(b => tap(b, () => { if (g !== scene) return; anim(b, 'v10press'); SFX.pop(); stopSpeech(); DRS.girl = b.dataset.g === '1'; say(DRS.girl ? D.girl : D.boy); drGo('free', true); }));
   repeatFn = Object.assign(() => say(D.who), { show: D.whoShow }); say(D.who);
 }
@@ -6595,14 +7439,44 @@ function v14Idle(max = 12000) { // resolves when the voice queue is quiet
 const v14Choose0 = chooseLang;
 chooseLang = function (key) { v14Choose0(key); document.body.classList.toggle('v14en', !!(L && L.v14)); V14T.play = 0; V14T.due = 0; V14T.shown = false; };
 const v14GoLang0 = goLang;
-goLang = function () { v14Leave(); v14RouteStop(); v14ActHide(); v14Overlays(); v14GoLang0(); document.body.classList.remove('v14en'); v14Bar(); };
+goLang = function () { v14Leave(); v14RouteStop(); v14ActHide(); v14Overlays(); v14GoLang0(); document.body.classList.remove('v14en', 'meadow', 'meadow-in'); v14Bar(); };
 function v14Overlays() { document.querySelectorAll('#v14demo,#v14talk,#v14next').forEach(e => e.remove()); }
 
 /* ---------- English home: "Play for 5 minutes", "My book topics", "Grown-ups" (hold) in the top bar ---------- */
+function v14MeadowChrome(on) {
+  const menu = $('#menu');
+  menu.querySelectorAll('.meadow-gu,.meadow-sheet').forEach(e => e.remove());
+  if (!on) return;
+  const gu = document.createElement('button');
+  gu.className = 'meadow-gu';
+  gu.setAttribute('aria-label', L.v14.grown);
+  gu.innerHTML = V14_ICON.grown;
+  const sheet = document.createElement('div');
+  sheet.className = 'meadow-sheet';
+  sheet.innerHTML = `<div class="meadow-card" role="dialog" aria-label="${L.v14.grown}">
+    <button class="v14p5" aria-label="${L.v14.play5}">${V14_ICON.play5}<span>${L.v14.play5}</span></button>
+    <button class="v14bt" aria-label="${L.v14.topicsLbl}">${ICON.book}<span>${L.v14.topicsLbl}</span></button>
+    <button class="v16all" aria-label="${L.v10.secs.more}">${ICON.grid}<span>${L.v10.secs.more}</span></button>
+    <button class="v14gu" aria-label="${L.v14.grown}">${V14_ICON.grown}<span>${L.v14.grown}</span></button>
+    <button class="v14x" aria-label="close">Close</button>
+  </div>`;
+  menu.appendChild(gu); menu.appendChild(sheet);
+  const open = () => { sheet.classList.add('on'); };
+  const close = () => { sheet.classList.remove('on'); };
+  tap(gu, open);
+  tap(sheet.querySelector('.v14x'), close);
+  sheet.addEventListener('pointerdown', e => { if (e.target === sheet) close(); });
+  tap(sheet.querySelector('.v14p5'), () => { close(); SFX.pop(); v14RouteStart(V14.set.topic || null); });
+  tap(sheet.querySelector('.v14bt'), () => { close(); SFX.pop(); MENU.back = null; MENU.cat = 'v14top'; goMenu(false); say(L.v14.topicsSay); });
+  tap(sheet.querySelector('.v16all'), () => { close(); SFX.pop(); MENU.back = null; MENU.cat = 'more'; goMenu(false); say(L.v10.pick.more); });
+  v14Hold(sheet.querySelector('.v14gu'), () => { close(); v14Parent('today'); });
+}
 function v14Bar(kind) {
   const top = $('#menu .top'); let hb = top.querySelector('.v14hb'); if (hb) hb.remove();
-  $('#menuTtl').classList.toggle('v14hide', kind === 'hub');
+  v14MeadowChrome(false);
+  $('#menuTtl').classList.toggle('v14hide', kind === 'hub' && !document.body.classList.contains('meadow'));
   if (!kind || !isEN()) return;
+  if (kind === 'hub' && document.body.classList.contains('meadow')) { v14MeadowChrome(true); return; }
   hb = document.createElement('div'); hb.className = 'v14hb ' + kind;
   const tp = kind.startsWith('topic:') ? kind.slice(6) : null;
   hb.innerHTML = `<button class="v14pill v14p5" aria-label="${L.v14.play5}">${V14_ICON.play5}<span>${L.v14.play5}</span></button>` +
@@ -6619,16 +7493,44 @@ function v14Hold(el, fn) { // grown-up gate: hold for 2 seconds
   el.addEventListener('pointerup', end); el.addEventListener('pointerleave', end); el.addEventListener('pointercancel', end); el.addEventListener('contextmenu', e => e.preventDefault());
 }
 
+/* ---------- Storybook Meadow: English inside menus keep painted objects and paper labels ---------- */
+const MEADOW_IN_MODES = new Set(['lmatch','lfind','find','chest','count','numpad','fish','blocks','park','mycols','hat','puzzle','easel','draw','farm','pets','zoo','body','face','classroom','house','tree','shop','cart','wardrobe','dress','song','rhymes','bear','road','race','wash','paint','stickers','scene','think','robot']);
+const MEADOW_IN_CAT = { numbers:'art/meadow/numbers.webp', letters:'art/meadow/letters.webp', topics:'art/meadow/words.webp', songs:'art/meadow/songs.webp', play:'art/meadow/think.webp', cars:'art/meadow/cars.webp', island:'art/meadow/in/scene.webp' };
+function meadowPaintCards() {
+  document.querySelectorAll('#tiles .tile.v10c').forEach(b => {
+    let src = null;
+    if (b.dataset.mode && MEADOW_IN_MODES.has(b.dataset.mode)) src = 'art/meadow/in/' + b.dataset.mode + '.webp';
+    else if (b.dataset.cat && MEADOW_IN_CAT[b.dataset.cat]) src = MEADOW_IN_CAT[b.dataset.cat];
+    if (!src) return;
+    const art = b.querySelector('.v10art');
+    if (!art) return;
+    art.innerHTML = `<img class="meadow-pic" src="${src}" alt="">`;
+  });
+}
+function meadowInsideSync() {
+  const en = !!(L && L.key === 'en');
+  if (!en || document.body.classList.contains('meadow')) {
+    document.body.classList.remove('meadow-in');
+    return;
+  }
+  const inside = !!(MENU.cat || mode || ($('#game') && $('#game').classList.contains('on')));
+  document.body.classList.toggle('meadow-in', inside);
+  if (inside && $('#menu') && $('#menu').classList.contains('on')) meadowPaintCards();
+}
+
 /* ---------- menus: book topics + one topic's games ---------- */
 const v14GoMenu0 = goMenu;
 goMenu = function (speak = true) {
   const prev = mode && isEN() ? v14Leave() : (v14Leave(), null);
   v14ActHide(); v14Overlays(); v14Unsel();
+  document.body.classList.remove('meadow');
+  document.body.classList.remove('meadow-in');
   if (V14R.on && !V14R.internal) v14RouteStop();
   if (isEN() && typeof MENU.cat === 'string' && MENU.cat.startsWith('v14')) {
     scene++; leaveExtras(); stopSpeech(); mode = null; resizeFn = null; closePicker(); $('#menu').classList.remove('isl');
     if (MENU.cat === 'v14top') v14Topics(speak); else v14TopicPage(MENU.cat.slice(5), speak);
   } else { v14GoMenu0(speak); v14Bar(isEN() && !MENU.cat ? 'hub' : null); }
+  meadowInsideSync();
   if (!isEN()) return;
   if (V14T.due && !V14R.on) return v14Finish('time');
   if (prev && !prev.ended && prev.cheers >= 3 && Date.now() - prev.t0 > 30000) v14ActShow(V14_GAME_TOPIC[prev.m] || 'words', true);
@@ -6673,7 +7575,7 @@ startMode = function (m) {
   if (V14T.due && !V14R.on) { V14Q.after = null; return v14Finish('time'); }
   V14S = { m, t0: Date.now(), cheers: 0, ended: false };
   const run = () => { v14Start0(m); v14RouteBarShow(); const f = V14Q.after; V14Q.after = null; if (f) setTimeout(f, 60); };
-  if (!V14.demo[m] && V14_GESTURE[m] && !window.__v14nodemo) { V14.demo[m] = 1; v14Save(); return v14Demo(m, run); }
+  if (!V14.demo[m] && V14_GESTURE[m] && !window.__v14nodemo) { document.body.classList.remove('meadow'); V14.demo[m] = 1; v14Save(); return v14Demo(m, run); }
   run();
 };
 
@@ -6687,6 +7589,8 @@ function v14DemoScene(kind) {
   return `<div class="v14ds listen"><span class="v14spk">${ICON.speaker}</span><span class="v14ring"></span>${V14_HAND}</div>`;
 }
 function v14Demo(m, done) {
+  document.body.classList.remove('meadow');
+  document.body.classList.toggle('meadow-in', !!(L && L.key === 'en'));
   scene++; leaveExtras(); stopSpeech(); mode = m; resizeFn = null; closePicker(); const g = scene;
   const kind = V14_GESTURE[m] || 'tap';
   $('#gameTtl').textContent = L.v14.demoShow[kind]; $('#gameTtl').classList.add('task'); v10Col(MODE_COL[m] || 'cream'); $('#stage').innerHTML = '';
@@ -6720,6 +7624,7 @@ function v14RouteList(topic) {
   return out.slice(0, 4);
 }
 function v14RouteStart(topic) {
+  document.body.classList.remove('meadow');
   v14RouteStop(); V14R.on = true; V14R.topic = topic; V14R.list = v14RouteList(topic); V14R.i = 0; V14R.t0 = Date.now();
   stopSpeech(); say(L.v14.play5Say); v14RouteGo();
 }
@@ -7536,6 +8441,7 @@ const v16Bar0 = v14Bar;
 v14Bar = function (kind) {
   v16Bar0(kind);
   if (kind !== 'hub' || !isEN()) return;
+  if (document.body.classList.contains('meadow')) return;
   const hb = document.querySelector('#menu .v14hb');
   if (!hb || hb.querySelector('.v16all')) return;
   const gu = hb.querySelector('.v14gu');

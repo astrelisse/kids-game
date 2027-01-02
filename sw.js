@@ -1,8 +1,12 @@
 // Beep Beep English (v14) offline helper. Keeps the game page and the English voice files after they are used once,
 // so the English games still work without internet. Russian and Cantonese files are not stored (normal network).
-const APP = 'bbe-app-v14', MEDIA = 'bbe-media-1';
+const APP = 'bbe-app-v14m13', MEDIA = 'bbe-media-1';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(APP).then(c => c.addAll(['./', 'index.html'])).catch(() => {}).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(APP).then(c => c.addAll(['./', 'index.html',
+    'art/meadow/meadow-landscape.jpg', 'art/meadow/meadow-portrait.jpg',
+    'art/meadow/letters.webp', 'art/meadow/numbers.webp', 'art/meadow/shapes.webp', 'art/meadow/words.webp',
+    'art/meadow/shops.webp', 'art/meadow/dressup.webp', 'art/meadow/grammar.webp', 'art/meadow/songs.webp',
+    'art/meadow/cars.webp', 'art/meadow/think.webp', 'art/meadow/rabbit.webp'])).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bbe-app-') && k !== APP).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -14,6 +18,7 @@ self.addEventListener('fetch', e => {
     const p = u.pathname;
     if (r.mode === 'navigate' || /\/(index\.html)?$/.test(p)) { e.respondWith(page(r)); return; }
     if (/\/sounds\/voice\/en\/[0-9a-f]{8}\.mp3$/.test(p) || /\/sounds\/[a-z_]+\.mp3$/.test(p)) { e.respondWith(media(r)); return; }
+    if (/\/art\/meadow\/(?:in\/)?[a-z0-9._-]+$/.test(p)) { e.respondWith(cacheFirst(r)); return; }
     return; // everything else: normal network
   }
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(cacheFirst(r));
